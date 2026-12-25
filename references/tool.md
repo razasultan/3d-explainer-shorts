@@ -10,7 +10,7 @@
 | Preview video | `npm run preview -- <name>` |
 | Final video | `npm run final -- <name>` |
 
-The buttons in the studio do the same. Files: `projects/<name>/build/preview.mp4` and `final.mp4`.
+The buttons in the studio do the same. Files: `projects/<name>/build/preview.mp4` and `final.mp4`. If a player has the old file open on Windows, the new one is saved as `preview-<number>.mp4` or `final-<number>.mp4`; use the newest.
 
 ## Scene pages (the studio must be running)
 - Look: `http://localhost:4600/web/shot.html?project=<name>&shot=s1&ss=0.4&t=0,2,4&n=4` (`ss` size, `t` seconds, `n` quality)
