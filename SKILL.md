@@ -20,18 +20,20 @@ The kit must sit in a normal folder on the user's computer. If you are reading t
 If you cannot run commands on a computer, say so. You can still do steps 1-3 below as text.
 
 ## Workflow
-Stop at the three marked approvals. Do everything else without asking.
+Stop at the four marked approvals. Do everything else without asking.
 
 1. **Research and story.** Read `references/story.md`. Check every number against a good source and keep a short fact list. Write 10-11 lines plus the picture for each.
    **Approval 1:** show the script, the voice text with its tags, the fact list, and what the voice will cost.
 2. **Project.** `npm run new -- <name>`. Put the lines into `projects/<name>/script.json` (format in `references/tool.md`).
 3. **Voice.** Read `references/voice-and-sound.md`. Never voice before approval 1. One file per line: `projects/<name>/voice/<id>.mp3`, plus `voice/words.json` if the service gives word times. Without a voice yet, keep going: the tool estimates the timing.
-4. **Scenes.** Read `references/look-and-camera.md` and `references/engine.md`. Write `projects/<name>/scenes.js`. Check stills of every scene, at 3 or more moments, before recording.
-5. **Preview.** Record half-size previews, build the preview video, and look at frames of the finished file (`references/quality-check.md`). Fix what is wrong.
-   **Approval 2:** the user watches the preview in the studio. Say that you cannot hear, so they must check voice and music. Give them the cover prompt.
-6. **Full quality.** After approval, record all scenes at full quality.
-7. **Final video.** **Approval 3: only when the user asks for it.** Then check the finished file.
-8. **Publish text.** Write it from `references/publish.md`. The user uploads the video. You never do.
+4. **Stills sheet.** Read `references/look-and-camera.md` and `references/engine.md`. Build one still per scene, at its key moment, and put all of them on a single sheet in story order, numbered. Look at it yourself first and fix weak framing. No animation yet.
+   **Approval 2:** show the sheet. The user says which pictures to change. Fix those and show the sheet again until the user agrees.
+5. **Scenes.** Animate the approved pictures in `projects/<name>/scenes.js`. Check stills of every scene, at 3 or more moments, before recording.
+6. **Preview.** Record half-size previews, build the preview video, and look at frames of the finished file (`references/quality-check.md`). Fix what is wrong.
+   **Approval 3:** the user watches the preview in the studio. Say that you cannot hear, so they must check voice and music. Give them the cover prompt.
+7. **Full quality.** After approval, record all scenes at full quality.
+8. **Final video.** **Approval 4: only when the user asks for it.** Then check the finished file.
+9. **Publish text.** Write it from `references/publish.md`. The user uploads the video. You never do.
 
 ## Rules that always hold
 - Facts first. If a claim has no good source, soften it or cut it. Recheck anything time-sensitive on the day of the final video.

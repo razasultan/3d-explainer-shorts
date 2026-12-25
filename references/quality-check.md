@@ -1,6 +1,9 @@
 # Quality check
 
-## Stills, before recording
+## Stills
+- [ ] The user has approved the stills sheet (one picture per scene) before any animation
+
+Before recording, also check:
 - [ ] The strange thing is in frame 1
 - [ ] Something moves in every shot; no shot starts still
 - [ ] The key event lands on its word
