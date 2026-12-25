@@ -10,6 +10,7 @@ One input: **a topic**. Output: a finished 9:16 video, 60-90 s, in which "you" m
 The quality bar is `examples/lift-a-ship/finished-short.mp4`. Its script and scene code are in the same folder. Watch or sample the video, and read `script.json` and `scenes.js`, before making the first one.
 
 ## Setup (do this yourself, once)
+Help for problems: `SETUP.md`.
 The kit must sit in a normal folder on the user's computer. If you are reading this from an installed skill, copy the whole folder to a place the user can open, and work there.
 1. Needs Node 18 or newer, and Chrome or Edge with 3D graphics.
 2. Run `npm install`, then `npm run check`. Fix what it reports.

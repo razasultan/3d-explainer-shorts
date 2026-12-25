@@ -1,37 +1,48 @@
 # 3D Explainer Shorts
 
-Give an AI tool one topic and get a finished vertical 3D explainer video: script, three.js scenes, captions, sound, final MP4 and upload text. Works with Claude, Codex and similar tools that can run commands in a folder.
+Give an AI tool **one topic** and make a finished vertical 3D explainer video with it: script, three.js scenes, captions, sound, final MP4 and upload text. Works with Claude Code, Codex and similar tools that can run commands in a folder.
 
-
-This folder makes finished 3D explainer Shorts. You give an AI one topic, and it does the rest with you: script, 3D scenes, captions, sound, final video and upload text.
+**Example:** [examples/lift-a-ship/finished-short.mp4](examples/lift-a-ship/finished-short.mp4), "How do you lift a ship 26 metres without a pump?"
 
 ## What you need
-- A Windows, Mac or Linux computer, and Chrome or Edge
-- Node.js, the LTS version: https://nodejs.org
-- An AI that can work in a folder on your computer: Claude, Codex, Cursor or similar
-- A voice: your own recording, or a voice service such as ElevenLabs
-- Music you are allowed to publish. None is included.
+- **Node.js** (LTS), and **Chrome or Edge**
+- **An AI tool** that works in a folder on your computer
+- **A voice:** your own recording, or a service such as ElevenLabs
+- **Music** you are allowed to publish. None is included.
 
-## How to start
-1. Download or clone this repository.
-2. Open the folder in your AI tool.
-3. Send one message:
+three.js and ffmpeg are installed for you.
+
+## Quick start
+1. Install Node.js from https://nodejs.org (LTS version).
+2. Press **Code → Download ZIP** and unzip it, or clone this repository.
+3. Windows: double-click `Start-Windows.bat`. Mac and Linux: run `sh start.sh`. The studio opens at http://localhost:4600.
+4. Open the folder in your AI tool and send:
 
 > Read SKILL.md and make a Short about: **how a lighthouse was moved without breaking it**
 
-Change the topic to yours. That's all.
+Full guide with every tool, step by step, and fixes for common problems: **[SETUP.md](SETUP.md)**
 
-The AI stops three times for your OK: the script, the preview and the final video. It never uploads anything.
-
-## See it first
-- `examples/lift-a-ship/finished-short.mp4` is a finished Short made this way.
-- To open the studio yourself: double-click `Start-Windows.bat`, or run `./start.sh` on Mac and Linux.
+## How it works
+| Step | Who |
+|---|---|
+| Facts, script and voice text | AI, then **your OK** |
+| Voice | you, or your voice service |
+| 3D scenes and preview | AI, then **your OK** |
+| Full-quality recording | your computer |
+| Final video | when **you ask** for it |
+| Title, description, tags | AI |
+| Upload | always you |
 
 ## Good to know
-- Recording needs the computer awake and the recording tab open. On a laptop without a graphics card, a 113 s video took about 50 minutes at full quality.
-- A new subject needs new 3D models, which the AI writes as code. That's the biggest part of the work.
+- A new subject needs new 3D models, which the AI writes as code. The result depends on how good your AI tool is.
+- On a laptop without a graphics card, a 113 s video took about 50 minutes to record at full quality.
+- This is a young project. If something fails, open an issue with the exact message.
 
-## More
-- `SKILL.md`: the full workflow the AI follows
-- `references/`: story, look, engine, voice and checking rules
-- `LICENSES.md`: what is included and who made it
+## Inside
+- `SKILL.md`: the workflow the AI follows
+- `references/`: story, look and camera, engine, voice, checks, publishing
+- `engine/`, `tool/`, `web/`: 3D engine, video tool and studio
+- `template/`: the starting point for a new video
+
+## Licence
+Code and instructions: [MIT](LICENSE). The example video and the font have their own terms, see [LICENSES.md](LICENSES.md).

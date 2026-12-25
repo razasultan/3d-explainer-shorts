@@ -2,6 +2,8 @@
 
 This folder makes finished 3D explainer Shorts. You give an AI one topic, and it does the rest with you: script, 3D scenes, captions, sound, final video and upload text.
 
+Step-by-step help for every tool: `SETUP.md`.
+
 ## What you need
 - A Windows, Mac or Linux computer, and Chrome or Edge
 - Node.js, the LTS version: https://nodejs.org

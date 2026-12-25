@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Make realistic 3D explainer Shorts with three.js: script, scenes, preview, captions, sound and final MP4.",
+  "license": "MIT",
   "scripts": {
     "start": "node tool/server.mjs",
     "check": "node tool/check.mjs",
