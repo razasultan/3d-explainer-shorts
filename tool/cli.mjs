@@ -1,0 +1,2 @@
+import {timing,render} from './lib.mjs';const [,,cmd,name]=process.argv;let last='';const log=s=>{if(/^Frame/.test(s)){const k=s.slice(0,9);if(k===last)return;last=k}console.log(s)};
+try{if(!name||!['timing','preview','final'].includes(cmd))throw new Error('Use: npm run timing|preview|final -- <project>');if(cmd==='timing'){const t=await timing(name,log);console.log('Total '+t.total.toFixed(1)+' s')}else await render(name,cmd,log)}catch(e){console.error('Problem: '+e.message);process.exit(1)}

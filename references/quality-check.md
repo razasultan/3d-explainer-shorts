@@ -1,0 +1,25 @@
+# Quality check
+
+## Stills, before recording
+- [ ] The strange thing is in frame 1
+- [ ] Something moves in every shot; no shot starts still
+- [ ] The key event lands on its word
+- [ ] The hero is large and sharp; nothing blocks the camera
+- [ ] Nothing passes through walls, floats or pops in
+- [ ] Neighbouring scenes differ in layout and camera
+- [ ] The model is right: directions of force, order of steps, sizes next to each other
+
+## Preview, after building
+Take a frame every 2 s, plus each label and each cut, and look at them.
+- [ ] Captions are readable and cover nothing important
+- [ ] One label at a time; numbers match the voice
+- [ ] Last frame leads into the first
+- [ ] Length 60-90 s, or a good reason for more
+
+## Final file
+- [ ] 1080x1920, 30 fps, length equals the timeline
+- [ ] No black frames: `ffmpeg -i final.mp4 -vf blackdetect -an -f null -`
+- [ ] No unexpected silence: `-af silencedetect=n=-50dB:d=1`
+- [ ] Loudness about -14 LUFS, true peak below -1 dB: `-af ebur128=peak=true`
+- [ ] Time-sensitive facts rechecked today
+- [ ] The user has listened once with sound

@@ -1,0 +1,36 @@
+{
+ "title": "How Do You Get Water Upstairs When the Power Is Out?",
+ "music": "",
+ "lines": [
+  {
+   "id": "s1",
+   "text": "You need water on the 10th floor. And the power is out. So what pushes it there?",
+   "voice": "[curious] You need water on the tenth floor. [confident] And the power is out. [curious] So what pushes it there?",
+   "stickers": [
+    {
+     "at": "power is out",
+     "until": "So what",
+     "text": "NO POWER",
+     "accent": "NO"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "So what-0.05",
+     "vol": 0.28
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Nothing pushes it up. The water is already above you, in a tank on the roof. It just falls.",
+   "voice": "[matter of fact] Nothing pushes it up. [confident] The water is already above you, in a tank on the roof. It just falls."
+  },
+  {
+   "id": "s3",
+   "text": "But who fills the tank tomorrow?",
+   "voice": "[curious] But who fills the tank tomorrow?"
+  }
+ ]
+}

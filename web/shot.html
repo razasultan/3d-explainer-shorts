@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Scene</title><style>html,body{margin:0;background:#111;height:100%;overflow:hidden}canvas{display:block;height:100vh;margin:auto}#i{position:fixed;left:12px;top:12px;color:#fff;font:14px system-ui,sans-serif;background:#000a;padding:8px 10px;border-radius:6px;max-width:360px;z-index:20;white-space:pre-wrap}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body><div id="i">loading…</div>
+<script>const fail=m=>{document.getElementById('i').textContent='Scene error: '+m;document.title='SCENE ERROR'};addEventListener('error',e=>fail(e.message));addEventListener('unhandledrejection',e=>fail(e.reason?.message||e.reason));
+if(!document.createElement('canvas').getContext('webgl2'))fail('3D graphics are switched off in this browser. Close the browser completely and open it again, or restart the computer.')</script>
+<script type="module" src="/engine/run.js"></script></body></html>

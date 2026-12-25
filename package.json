@@ -1,0 +1,24 @@
+{
+  "name": "3d-explainer-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Make realistic 3D explainer Shorts with three.js: script, scenes, preview, captions, sound and final MP4.",
+  "scripts": {
+    "start": "node tool/server.mjs",
+    "check": "node tool/check.mjs",
+    "new": "node tool/new.mjs",
+    "timing": "node tool/cli.mjs timing",
+    "preview": "node tool/cli.mjs preview",
+    "final": "node tool/cli.mjs final"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0"
+  }
+}

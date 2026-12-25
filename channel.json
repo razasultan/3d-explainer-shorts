@@ -1,0 +1,8 @@
+{
+  "name": "My Channel",
+  "language": "en",
+  "voice": { "service": "ElevenLabs", "voice": "Liam - Energetic, Social Media Creator", "model": "eleven_v4", "tempo": 1.12 },
+  "colors": { "text": "#FFFFFF", "accent": "#FFB52E", "card": "#12233A" },
+  "captionTop": 1440,
+  "captionSize": 84
+}

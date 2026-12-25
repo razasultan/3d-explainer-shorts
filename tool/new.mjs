@@ -1,0 +1,2 @@
+import fs from 'node:fs';import path from 'node:path';import {ROOT,safe} from './lib.mjs';
+try{const n=safe(process.argv[2]),d=path.join(ROOT,'projects',n);if(fs.existsSync(d))throw new Error('This project already exists: '+n);fs.cpSync(path.join(ROOT,'template'),d,{recursive:true});fs.mkdirSync(path.join(d,'voice'),{recursive:true});console.log('Created projects/'+n)}catch(e){console.error('Problem: '+e.message+'\nUse: npm run new -- my-topic');process.exit(1)}

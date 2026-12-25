@@ -1,0 +1,315 @@
+{
+ "title": "How Do You Lift a Ship 26 Metres Without a Pump?",
+ "music": "",
+ "lines": [
+  {
+   "id": "s1",
+   "text": "You have to lift a ship 26 metres, to get it across a mountain range. And you can't use a single pump. So what lifts it?",
+   "voice": "[curious] You have to lift a ship twenty-six metres, to get it across a mountain range. [confident] And you can't use a single pump. [curious] So what lifts it?",
+   "counters": [
+    {
+     "at": "26",
+     "until": "And you",
+     "to": 26,
+     "suffix": " m",
+     "kicker": "TO LIFT"
+    }
+   ],
+   "stickers": [
+    {
+     "at": "single pump",
+     "until": "So what",
+     "text": "NO PUMPS",
+     "accent": "NO"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "And you-0.1",
+     "vol": 0.28
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "The obvious fix? Dig straight through, down to sea level. A French company tried it in the 1880s. The hills kept sliding back in, around 20,000 workers died, and the money ran out.",
+   "voice": "[matter of fact] The obvious fix? Dig straight through, down to sea level. [thoughtful] A French company tried it in the eighteen eighties. The hills kept sliding back in, around twenty thousand workers died, and the money ran out.",
+   "chips": [
+    {
+     "at": "1880s",
+     "until": "around",
+     "text": "1880s"
+    }
+   ],
+   "counters": [
+    {
+     "at": "around",
+     "to": 20000,
+     "prefix": "≈ ",
+     "kicker": "WORKERS DIED",
+     "len": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "name": "impact",
+     "at": "Dig",
+     "vol": 0.34
+    },
+    {
+     "name": "impact",
+     "at": "back-0.4",
+     "vol": 0.38
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "So stop digging down. Bring the water up! You dam a river and flood a whole valley. Now you have a lake, 26 metres above the sea.",
+   "voice": "[confident] So stop digging down. Bring the water up! You dam a river and flood a whole valley. Now you have a lake, twenty-six metres above the sea.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "Bring-0.08",
+     "vol": 0.28
+    },
+    {
+     "name": "impact",
+     "at": "dam+0.28",
+     "vol": 0.42
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "But your ship is still down here. So you build a giant concrete box, sail in, and shut the gates behind you.",
+   "voice": "[curious] But your ship is still down here. So you build a giant concrete box, sail in, and shut the gates behind you.",
+   "sfx": [
+    {
+     "name": "impact",
+     "at": "giant+0.36",
+     "vol": 0.42
+    },
+    {
+     "name": "thud",
+     "at": "gates+0.22",
+     "vol": 0.46
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Open a valve, and lake water runs downhill into the box. In as little as 8 minutes, it's full. And your ship went up with it.",
+   "voice": "[matter of fact] Open a valve, and lake water runs downhill into the box. In as little as eight minutes, it's full. And your ship went up with it.",
+   "counters": [
+    {
+     "at": "as little",
+     "to": 8,
+     "suffix": " min",
+     "kicker": "TO FILL",
+     "len": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "click",
+     "at": "valve",
+     "vol": 0.36
+    }
+   ]
+  },
+  {
+   "id": "s5b",
+   "text": "How does it fill so evenly? The water runs through tunnels 5.5 metres wide, then up through 100 holes in the floor. So your ship rises smoothly.",
+   "voice": "[curious] How does it fill so evenly? [matter of fact] The water runs through tunnels five and a half metres wide, then up through a hundred holes in the floor. So your ship rises smoothly.",
+   "scene": "mechanism.js",
+   "counters": [
+    {
+     "at": "100 holes",
+     "until": "So your",
+     "to": 100,
+     "kicker": "HOLES IN THE FLOOR",
+     "len": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "up through",
+     "vol": 0.28
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "But now all that water is pushing on your gates. So you close them in a V, pointing at the water. The harder it pushes, the tighter they shut!",
+   "voice": "[thoughtful] But now all that water is pushing on your gates. So you close them in a V, pointing at the water. [impressed] The harder it pushes, the tighter they shut!",
+   "sfx": [
+    {
+     "name": "thud",
+     "at": "V, pointing",
+     "vol": 0.42
+    },
+    {
+     "name": "thud",
+     "at": "shut",
+     "vol": 0.46
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "And one door can weigh over 600 tonnes. How do you even move it? You make it hollow, like a ship, so the water carries much of the weight.",
+   "voice": "[curious] And one door can weigh over six hundred tonnes. How do you even move it? You make it hollow, like a ship, so the water carries much of the weight.",
+   "counters": [
+    {
+     "at": "600",
+     "until": "You make",
+     "to": 600,
+     "suffix": "+ t",
+     "kicker": "ONE DOOR"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "hollow",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s7b",
+   "text": "But you still can't open a gate while deep water leans on one side. So you wait until both sides are level. Now the push is gone, and the gates swing open.",
+   "voice": "[thoughtful] But you still can't open a gate while deep water leans on one side. [confident] So you wait until both sides are level. Now the push is gone, and the gates swing open.",
+   "scene": "mechanism.js",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "swing",
+     "vol": 0.32
+    }
+   ]
+  },
+  {
+   "id": "s7c",
+   "text": "Small electric trains on the walls keep the ship centred, with as little as 60 centimetres to spare on each side.",
+   "voice": "[matter of fact] Small electric trains on the walls keep the ship centred, with as little as sixty centimetres to spare on each side.",
+   "scene": "mechanism.js",
+   "counters": [
+    {
+     "at": "60",
+     "to": 60,
+     "suffix": " cm",
+     "kicker": "TO SPARE, EACH SIDE",
+     "len": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "with as",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "One box isn't enough. So you build three, like stairs. Up. Up. And up! Then across the lake, and three steps back down.",
+   "voice": "[confident] One box isn't enough. So you build three, like stairs. Up. Up. And up! Then across the lake, and three steps back down.",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "Up",
+     "vol": 0.32
+    },
+    {
+     "name": "whoosh",
+     "at": "Up. And",
+     "vol": 0.34
+    },
+    {
+     "name": "whoosh",
+     "at": "up!",
+     "vol": 0.36
+    }
+   ]
+  },
+  {
+   "id": "s8b",
+   "text": "And going down? Same trick, backwards. Shut the top valve, open the bottom one, and the water runs down to the next level. Your ship comes down with it.",
+   "voice": "[curious] And going down? Same trick, backwards. [matter of fact] Shut the top valve, open the bottom one, and the water runs down to the next level. Your ship comes down with it.",
+   "scene": "mechanism.js",
+   "sfx": [
+    {
+     "name": "click",
+     "at": "valve",
+     "vol": 0.36
+    },
+    {
+     "name": "click",
+     "at": "bottom",
+     "vol": 0.36
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "But every crossing uses about 190 million litres of fresh water, and much of it runs out to sea. So who refills your lake?",
+   "voice": "[thoughtful] But every crossing uses about a hundred and ninety million litres of fresh water, and much of it runs out to sea. So who refills your lake?",
+   "counters": [
+    {
+     "at": "190",
+     "until": "So who",
+     "to": 190,
+     "prefix": "≈ ",
+     "suffix": " million litres",
+     "kicker": "ONE CROSSING",
+     "len": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "So who",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Rain. The sky is your pump. And November 2026 was the driest the canal has ever recorded.",
+   "voice": "[warmly] Rain. The sky is your pump. [thoughtful] And November twenty twenty-six was the driest the canal has ever recorded.",
+   "chips": [
+    {
+     "at": "November",
+     "text": "NOV 2026 · DRIEST ON RECORD",
+     "size": 54,
+     "color": "#E5383B"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "You've just built the Panama Canal. And look, the next captain is already waiting...",
+   "voice": "[confident] You've just built the Panama Canal. [curious] And look, the next captain is already waiting...",
+   "stickers": [
+    {
+     "at": "Panama",
+     "until": "And look",
+     "text": "PANAMA CANAL",
+     "accent": "PANAMA",
+     "size": 100
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "And look",
+     "vol": 0.3
+    }
+   ]
+  }
+ ]
+}

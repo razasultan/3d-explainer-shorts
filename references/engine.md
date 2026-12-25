@@ -1,0 +1,45 @@
+# Engine
+
+A scene file is a normal JavaScript module in the project folder. It exports:
+- `shot(t)`: sets the world for second `t` of this line and returns the camera
+- `cuts`: times of hard cuts inside the line, so motion blur never mixes two shots
+- `fast(t)`: 1, or up to 2 in very fast moves for smoother blur
+
+The tool opens the page once per line. Build only what that line needs: `if(SHOT==='s3'){...}`. Start from `template/scenes.js`; it shows every basic idea in 50 lines.
+
+```js
+import {S,V,mix,ss,out,mv,look,M} from '/engine/engine.js';
+import * as X from '/engine/sets.js';
+import {Kit} from '/engine/kit.js';
+import {SHOT,DUR,at} from '/engine/ctx.js';
+```
+
+`shot(t)` must give the same picture for the same `t`, in any order. Use `rng(seed)`, never `Math.random()`.
+
+## Camera object
+`{p, l, fov, roll, ft, ap, sh, sp, ao, rain}`: position, look-at, field of view, tilt, focus point, lens size (blur: .05 for real metres, .3 for small models), half size of the shadow area, centre of the shadow area, contact shadow size, rain on the lens (0-1). Keep `sh` as small as the shot allows, or shadows get soft.
+
+## Helpers
+- `V(x,y,z)`, `mix(a,b,k)`, `mv(A,B,k)` for vectors, `ss(t,a,b)` smooth step 0-1, `out(x,p)` fast start, `inn(x,p)` slow start, `kf(t,[[t0,v0],[t1,v1,'o'],...])` keyframes, `rng(seed)`.
+- `at('word',n)`: second at which the nth "word" is spoken. It throws a clear error if the word isn't there. Numbers are matched as spoken ("twenty-six").
+
+## Light: `look({...})`, call it inside `shot`
+`studio`, `dir:[x,z,height]` sun direction, `hz` haze distance in metres, `cl` clouds 0-1, `storm` 0-1, `sun`, `hemi`, `exp` strengths, `sunc` sun colour, `cao` and `wl` for walls and a waterline.
+
+## Parts: `const k=new Kit()`
+- `k.box(x,y,z, w,h,d, [r,g,b], kind, roughness)`. Colours are dark linear values, about .02-.6.
+- Kinds: 0 painted steel plate, 1 and 2 riveted straps (horizontal, vertical), 3 concrete, 4 timber, 5 plain paint, 6 grass, 7 ship hull, 8 container, 10 clean model paint, 11 cut earth.
+- `k.rod(x0,y0,z0, x1,y1,z1, thickness, colour)` for straight rails and pipes along one axis.
+- `S.add(X.mesh(k))` puts it in the scene. One Kit for everything that moves together.
+- For other shapes use three.js geometry with `X.attrs(geometry,colour,[kind,roughness,0,seed])` and the material `X.mat2`.
+
+## Ready-made sets: `X`
+`ship2(seed)` container ship · `trees([[x,y,z,size],...],detail)` · `vol(x0,x1,z0,z1,bottom,{y})` see-through water with `.set(level)` · `points(n,size,colour,alpha)` spray and bubbles · `arrow()` · `dim(a,b,'26 m',{off})` measuring line with `.userData.set(0-1)` · `block({...})` terrain with cut faces · `realLock()`, `flight()`, `hollowLeaf()` canal locks. Water in the real world: `waterMat(true)` with `M.mirY` as its height and the mesh in `M.water`. Set `M.mirY=null` when there is no mirror water, and `X.MW.t.value=t` when you use `vol`.
+
+Read `examples/lift-a-ship/` for real use of each one.
+
+## Speed and safety
+- Look at stills first: `...&ss=0.3&t=0,1.5,3&n=4` draws them side by side.
+- Keep one scene under about 3 million triangles. Trees: detail 1 when far away.
+- Never open a second 3D tab while one is recording. Don't touch the recording tab.
+- "3D graphics are switched off" or an endless "loading": the graphics driver was reset. Close the browser fully, open it again, record again. If it returns at the same moment, lower `fast` or the detail there.

@@ -1,0 +1,5 @@
+// Checks the computer and fetches two free sound effects (CC0, hosted by Remotion).
+import fs from 'node:fs';import path from 'node:path';import {ROOT,ffmpeg} from './lib.mjs';let bad=0;const line=(ok,t)=>{console.log((ok?'OK       ':'PROBLEM  ')+t);if(!ok)bad++};
+line(+process.versions.node.split('.')[0]>=18,'Node '+process.versions.node+' (18 or newer needed)');line(fs.existsSync(path.join(ROOT,'node_modules/three/build/three.module.js')),'three.js installed');try{line(true,'ffmpeg: '+await ffmpeg())}catch(e){line(false,e.message)}
+for(const n of['whoosh','whip']){const f=path.join(ROOT,'assets/sfx',n+'.wav');if(fs.existsSync(f)){line(true,'sound '+n);continue}try{const r=await fetch(`https://remotion.media/${n}.wav`);if(!r.ok)throw new Error(r.status);fs.writeFileSync(f,Buffer.from(await r.arrayBuffer()));line(true,'sound '+n+' downloaded')}catch(e){console.log('NOTE     sound '+n+' could not be downloaded; add your own '+n+'.wav to assets/sfx')}}
+console.log(bad?'\nFix the problems above, then run "npm run check" again.':'\nEverything is ready. Run "npm start".');process.exit(bad?1:0);
