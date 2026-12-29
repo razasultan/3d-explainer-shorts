@@ -10,13 +10,15 @@ Before recording, also check:
 - [ ] The hero is large and sharp; nothing blocks the camera
 - [ ] Nothing passes through walls, floats or pops in
 - [ ] Neighbouring scenes differ in layout and camera
+- [ ] Default look: darker colours, shiny steel and paint, no big flat pale surface
+- [ ] People: pupils visible also with wide eyes, no hand or elbow through a wall or a face, clothes closed at the waist, nobody frozen
 - [ ] The model is right: directions of force, order of steps, sizes next to each other
 
 ## Preview, after building
 Take a frame every 2 s, plus each label and each cut, and look at them.
 - [ ] Captions are readable and cover nothing important
 - [ ] One label at a time; numbers match the voice
-- [ ] Last frame leads into the first
+- [ ] Last frame leads into the first: play the last 3 s and the first 3 s three times in a row, picture and sound
 - [ ] Length 60-90 s, or a good reason for more
 
 ## Final file

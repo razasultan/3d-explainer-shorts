@@ -24,6 +24,7 @@ The page records the scenes one after another, and its title becomes "ALL DONE".
 {
  "title": "How Do You Lift a Ship 26 Metres Without a Pump?",
  "music": "my-track.mp3",
+ "loop": true,
  "lines": [
   { "id": "s1",
     "text": "You have to lift a ship 26 metres. And you can't use a single pump.",
@@ -39,6 +40,7 @@ The page records the scenes one after another, and its title becomes "ALL DONE".
 - `text` is what the captions show. `voice` is what is spoken: numbers in words, plus the voice tags.
 - `at` and `until` are words from `text`, with an optional shift in seconds (`"dam+0.3"`). `"end"` also works.
 - Counter options: `from`, `prefix`, `suffix`, `decimals`, `len`. All labels: `y` moves them up or down.
-- Cover: `projects/<name>/cover.jpg` becomes the first 10 frames.
+- `loop`: the video starts again without a gap. No still cover at the start, 0.05 s after the last word, music in a circle. Recommended. Upload the cover separately.
+- Cover without `loop`: `projects/<name>/cover.jpg` becomes the first 10 frames.
 - Music lies in `assets/music/` or in the project folder. Sounds lie in `assets/sfx/` or `projects/<name>/sfx/`.
 - After a change in text or voice, clips that no longer fit are marked "too old". Record only those again.

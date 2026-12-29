@@ -33,6 +33,9 @@ Full guide with every tool, step by step, and fixes for common problems: **[SETU
 | Title, description, tags | AI |
 | Upload | always you |
 
+## The look
+Every new video starts with the same look: darker colours, shiny steel, paint and wood, and people with faces who react to what happens. The last picture runs into the first, so the Short repeats without a gap. Small example: `examples/power-cut/`.
+
 ## Good to know
 - A new subject needs new 3D models, which the AI writes as code. The result depends on how good your AI tool is.
 - On a laptop without a graphics card, a 113 s video took about 50 minutes to record at full quality.

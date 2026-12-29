@@ -16,6 +16,29 @@ import {SHOT,DUR,at} from '/engine/ctx.js';
 
 `shot(t)` must give the same picture for the same `t`, in any order. Use `rng(seed)`, never `Math.random()`.
 
+## Default look: `engine/shiny.js`
+```js
+import {B,P,COL,CLOTH,glow,lamp,mood,rim,streaks,H} from '/engine/shiny.js';
+const b=new B();b.box(0,1,0, 2,.1,1, COL.yellow,P.paint);b.cyl(0,2,0,.3,.3,.1,COL.steel,P.steel);group.add(b.mesh());
+const e=new B();e.box(0,2.3,0,1.5,.02,1,[9,7.8,6]);const m=glow.clone();group.add(e.mesh(m));   // lamp panel: m.color.setScalar(power)
+```
+- Units are metres. One `B` for everything that moves together. Kinds `P`: steel, paint, concrete, wood, iron, rubber, glass, plain.
+- In `shot(t)`: `mood(d,power)` first (`d` 1 day, .5 dusk, 0 night), then the scene, then `rim(c.l,c.p,d,power)` with the camera.
+- `lamp(pos,colour,strength,reach)`; set `.intensity` in `shot(t)`.
+- `streaks(n).set(i=>[x,y,z,radius,vx,vy,vz])` sparks. Take the speed relative to the thing the camera follows, or they smear sideways.
+- `H(i,k)` is a repeatable random number for particles.
+
+## People: `engine/people.js`
+```js
+import {actor,calm,walk,falling,scared,relief,jolt,blend} from '/engine/people.js';
+const a=actor({c:CLOTH[1],i:3});a.g.position.set(0,0,0);group.add(a.g);
+a.set(blend(calm(3,t),scared(3,t,off),ss(t,off+.04,off+.24)));   // in shot(t); off = second of the fright
+```
+`i` 0-9 gives another skin, hair and way of moving (3 and 8 are bald, 4 and 9 have a beard). Own poses: hands and feet are targets in metres, see the top of the file. An elbow that goes through a wall is fixed with `el` / `er` (direction in which the elbow points).
+
+## One endless shot over all lines
+`T0`, `END` and `when('s3','motor')` from `/engine/ctx.js` give times in the whole video. Write the state of the machine and the camera as functions of `T=(T0+t)%END`, and build the same world for every line. Each clip then continues the one before it, and the last one runs into the first. Set `"loop": true` in `script.json`.
+
 ## Camera object
 `{p, l, fov, roll, ft, ap, sh, sp, ao, rain}`: position, look-at, field of view, tilt, focus point, lens size (blur: .05 for real metres, .3 for small models), half size of the shadow area, centre of the shadow area, contact shadow size, rain on the lens (0-1). Keep `sh` as small as the shot allows, or shadows get soft.
 
@@ -39,6 +62,7 @@ import {SHOT,DUR,at} from '/engine/ctx.js';
 Read `examples/lift-a-ship/` for real use of each one.
 
 ## Speed and safety
+- Faces and fine parts: also look at one still at `ss=1&n=20`. Small mistakes hide in small pictures.
 - Look at stills first: `...&ss=0.3&t=0,1.5,3&n=4` draws them side by side.
 - Keep one scene under about 3 million triangles. Trees: detail 1 when far away.
 - Never open a second 3D tab while one is recording. Don't touch the recording tab.

@@ -1,0 +1,11 @@
+{
+ "title": "The Light Goes Out",
+ "loop": true,
+ "music": "",
+ "lines": [
+  { "id": "s1",
+    "text": "You ride up with three strangers. Then the light goes out.",
+    "voice": "[thoughtful] You ride up with three strangers. [confident] Then the light goes out.",
+    "chips": [{ "at": "Then", "text": "POWER CUT" }] }
+ ]
+}

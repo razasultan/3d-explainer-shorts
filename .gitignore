@@ -4,3 +4,4 @@ projects/*/clips/
 examples/*/build/
 examples/*/clips/
 .env
+package-lock.json

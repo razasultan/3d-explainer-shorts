@@ -19,7 +19,7 @@ Problem → obvious fix → why it fails → better fix → new problem → next
 - Explain how it really works: where the force comes from, what opens, what closes, in which order. Viewers stay for the mechanism.
 - The famous name comes only near the end ("You've just built the Panama Canal").
 - One strong reveal just before that, tied to today if the facts allow.
-- The last line leads back into the first frame, so the video loops. No "subscribe", no end card.
+- The last line is a half sentence that the first line completes, so the video loops. Voice the first line once more directly after the last one, and use that take as line 1. No "subscribe", no end card.
 
 ## Size
 - 10-11 lines, 60-90 s, about 150-230 words. Longer only if every extra line explains the mechanism.
