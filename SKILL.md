@@ -30,7 +30,7 @@ Stop at the four marked approvals. Do everything else without asking.
 3. **Voice.** Read `references/voice-and-sound.md`. Never voice before approval 1. One file per line: `projects/<name>/voice/<id>.mp3`, plus `voice/words.json` if the service gives word times. Without a voice yet, keep going: the tool estimates the timing.
 4. **Stills sheet.** Read `references/look-and-camera.md` and `references/engine.md`. Build one still per scene, at its key moment, and put all of them on a single sheet in story order, numbered. Add two stills at full size, so the user can judge the sharpness. Look at it yourself first and fix weak framing. No animation yet.
    **Approval 2:** show the sheet. The user says which pictures to change. Fix those and show the sheet again until the user agrees.
-5. **Scenes and sounds.** Animate the approved pictures in `projects/<name>/scenes.js`. Check stills of every scene, at 3 or more moments, before recording.
+5. **Scenes and sounds.** Animate the approved pictures in `projects/<name>/scenes.js`. Clean raw sounds with `npm run sound`; cut the music to the video with `npm run loop`. Check stills of every scene, at 3 or more moments, before recording.
 6. **Preview.** Record half-size previews, build the preview video, and look at frames of the finished file (`references/quality-check.md`). Fix what is wrong.
    **Approval 3:** the user watches the preview in the studio. Say that you cannot hear, so they must check voice and music. Give them the cover prompt.
 7. **Full quality.** After approval, record all scenes at full quality.

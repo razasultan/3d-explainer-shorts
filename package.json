@@ -11,7 +11,9 @@
     "new": "node tool/new.mjs",
     "timing": "node tool/cli.mjs timing",
     "preview": "node tool/cli.mjs preview",
-    "final": "node tool/cli.mjs final"
+    "final": "node tool/cli.mjs final",
+    "loop": "node tool/loop.mjs",
+    "sound": "node tool/sound.mjs"
   },
   "engines": {
     "node": ">=18"

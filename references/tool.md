@@ -9,8 +9,14 @@
 | Update timing after any text or voice change | `npm run timing -- <name>` |
 | Preview video | `npm run preview -- <name>` |
 | Final video | `npm run final -- <name>` |
+| Cut music to an endless loop, on the beat | `npm run loop -- <name> <track>` |
+| Make a raw sound ready to use | `npm run sound -- <file> <sound-name>` |
 
 The buttons in the studio do the same. Files: `projects/<name>/build/preview.mp4` and `final.mp4`. If a player has the old file open on Windows, the new one is saved as `preview-<number>.mp4` or `final-<number>.mp4`; use the newest.
+
+**Loop options:** `--bpm 110` if the found tempo is wrong. `--start 8` starts with that bar. `--bars 8-47,0-2,4-7` sets the order yourself (the first bar is 0; the command says how many bars the video needs). `--name` sets the file name. The result lies in `assets/music/<name>-loop.wav`. A speed change above 1.5% can be heard: take another track or add a little pause.
+
+**Sound options:** `--len 1.2` length in seconds, `--skip 0.5` starts later in the file, `--pitch 0.7` deeper (and longer), `--room 0.3` a small hard room. The result lies in `assets/sfx/<sound-name>.wav`. An older file of the same name is kept as `.before.bak`.
 
 ## Scene pages (the studio must be running)
 - Look: `http://localhost:4600/web/shot.html?project=<name>&shot=s1&ss=0.4&t=0,2,4&n=4` (`ss` size, `t` seconds, `n` quality)

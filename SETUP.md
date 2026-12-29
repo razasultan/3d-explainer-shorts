@@ -61,7 +61,7 @@ Web search should be on, so it can check facts.
    - Own recording or website: save the files as `projects/<name>/voice/s1.mp3`, `s2.mp3` and so on.
    - With a voice service connected to your AI tool, the AI can create them after you agree to the cost.
    - Never paste passwords or API keys into the chat or into these files.
-3. **Music:** put the file into `assets/music/` and write its name in `script.json` under `"music"`.
+3. **Music:** put the file into `assets/music/` and write its name in `script.json` under `"music"`. For an endless video, run `npm run loop -- <name> <track>` first; it cuts the track on the beat to the length of the video.
 4. **Cover:** save it as `projects/<name>/cover.jpg`. The AI writes a prompt for it.
 
 ## If something goes wrong

@@ -11,8 +11,11 @@
 
 ## Music
 - One steady track with a pulse and the same energy from start to end. No dark "investigation" music. The tool sets the level and lowers it under the voice.
-- For a loop (`"loop": true`) the tool runs the music in a circle without a fade. It is smoothest when a whole number of bars is as long as the video: length = bars x 240 / bpm.
-- The user supplies it, or a music service makes one track after the user agreed to the price. Check that it may be used on YouTube, and avoid tracks registered with Content ID.
+- Where to look first: free libraries such as Pixabay, searched by use ("engineering", "explainer", "technology background"). Offer 3-5 links with length and description, and let the user listen and choose. Skip tracks marked "Content ID Registered" (the shield on Pixabay): YouTube may put a claim on the video. Check the mark again on upload day.
+- A music service only if the user wants it. Say the price first. One track, not several.
+- For a loop (`"loop": true`), cut the chosen track on the beat: `npm run loop -- <project> <track>`. It finds the tempo, picks bars that fit together and saves a file exactly as long as the video. Do this last, when the voice and the timing are fixed, and again after every change in length.
+- Fit the music to the story. The command prints the level of every bar. Put the loud bars under the building part, and quiet bars under the danger and the moment the light goes out: `--bars 8-47,0-2,4-7`. Best start: the bar after a short break in the track, so the last words fall into the break and the first picture lands on the hit.
+- Without that command the tool still runs any track in a circle, with a 2 s blend. That is fine for calm music without drums.
 
 ## Sound effects
 - Order of choice: a real recording that fits (Pixabay and similar, check the licence); a sound made by a service such as ElevenLabs for exact events (a brake on steel, a falling cabin, a gasp); a neutral whoosh. No cheap synthetic "cinematic" hits.
@@ -20,7 +23,11 @@
 - Prompt for one sound, not a scene: material, action, room. "Heavy steel brake wedges bite a steel rail, harsh screech to a dead stop, close-mic, concrete shaft".
 - A service often gives one thin voice or a flat middle. Layer it: copies at other pitches make a group; a rising volume makes a fall.
 - Things that move, fail or scare need a sound: the fall, the brake, the light going off, the people.
-- Start each file exactly at the hit, and end it with a soft fade. Measure loudness against the voice, and lower a sound that shares its moment with another.
+- Start each file exactly at the hit, and end it with a soft fade: `npm run sound -- <file> <name>`. Give a thin sound weight with a deeper copy (`--pitch 0.7`) or a small room (`--room 0.3`). Measure loudness against the voice, and lower a sound that shares its moment with another.
+- One sound per kind of event, not one "metal hit" for everything: a cabin hitting a block, a brake closing on a wheel and a clamp catching a thin rope are three sounds.
+- If a file holds several hits, cut them apart (`--skip`, `--len`), or the extra ones clang into the next words.
+- When the user rejects a sound, replace it in every scene, not only where they noticed it. Then send one short clip with all the places in a row, numbered, with the voice and without music.
+- Move rejected files out of `assets/sfx/` and `assets/music/` into a folder `rejected/`, so nobody picks them again. First check that no other project uses them.
 - Two sounds on one moment: keep one leading, or both turn to mud.
 - Few and quiet: fewer than 8 in 20 s. Whoosh on a cut or a big move, impact when something heavy lands, click for a valve or a number. Never one on every word, no meme sounds.
 - `vol` is about 0.25-0.45.

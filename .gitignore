@@ -5,3 +5,8 @@ examples/*/build/
 examples/*/clips/
 .env
 package-lock.json
+# music and sounds have their own licences: never in the repository
+assets/music/*
+!assets/music/README.txt
+assets/sfx/*
+!assets/sfx/README.txt

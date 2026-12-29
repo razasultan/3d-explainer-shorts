@@ -19,6 +19,8 @@ Take a frame every 2 s, plus each label and each cut, and look at them.
 - [ ] Captions are readable and cover nothing important
 - [ ] One label at a time; numbers match the voice
 - [ ] Last frame leads into the first: play the last 3 s and the first 3 s three times in a row, picture and sound
+- [ ] The music file is as long as the video (cut it again with `npm run loop` after a change in length)
+- [ ] Every rejected sound is gone from all scenes
 - [ ] Length 60-90 s, or a good reason for more
 
 ## Final file
