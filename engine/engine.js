@@ -56,7 +56,7 @@ const fin=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:
 ${THREE.ShaderChunk.tonemapping_pars_fragment}
 float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec3 c=texture2D(a,u).rgb;vec2 e=1./vec2(textureSize(a,0));vec3 bl=vec3(0.),ne=(texture2D(a,u+vec2(e.x,0.)).rgb+texture2D(a,u-vec2(e.x,0.)).rgb+texture2D(a,u+vec2(0.,e.y)).rgb+texture2D(a,u-vec2(0.,e.y)).rgb)*.25;c=max(c+(c-ne)*.35,0.);
- for(int i=0;i<28;i++){float r=sqrt((float(i)+.5)/28.)*.045,g=float(i)*2.4;vec3 z=texture2D(a,u+vec2(cos(g)*1.78,sin(g))*r).rgb;float l=dot(z,vec3(.3,.5,.2));bl+=min(z*max(l-2.6,0.)/max(l,.01),vec3(4.));}c+=bl/28.*.16;
+ float br=hs(gl_FragCoord.xy*.37)*6.2832;for(int i=0;i<64;i++){float r=sqrt((float(i)+.5)/64.)*.045,g=float(i)*2.4+br;vec3 z=texture2D(a,u+vec2(cos(g)*1.78,sin(g))*r).rgb;float l=dot(z,vec3(.3,.5,.2));bl+=min(z*max(l-2.6,0.)/max(l,.01),vec3(4.));}c+=bl/64.*.16;
  if(rain>0.){for(int i=0;i<5;i++){float k=float(i),sc=mix(20.,90.,k/4.);vec2 q=u*vec2(sc,sc*.13);q.x+=q.y*.55+k*7.3;q.y+=t*(8.+k*2.2);vec2 id=floor(q);float rr=hs(id+k*13.);vec2 fr=fract(q);float st=step(.72,rr)*smoothstep(.09,.0,abs(fr.x-.5))*smoothstep(0.,.35,fr.y)*smoothstep(1.,.5,fr.y);c+=st*rain*vec3(.24,.27,.29)*(1.25-.2*k);}}
  vec2 v=u-.5;c*=1.-dot(v,v)*.55;c*=vec3(1.03,1.,.965);c=AgXToneMapping(c);float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,1.22),0.);
  c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));c=mix(c,c*c*(3.-2.*c),.42);c+=vec3(-.004,.0,.010)*(1.-l*3.)*step(l,.33);c+=(hs(gl_FragCoord.xy+fract(t)*91.)-.5)*.014;gl_FragColor=vec4(c,1.);}`});

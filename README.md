@@ -34,7 +34,7 @@ Full guide with every tool, step by step, and fixes for common problems: **[SETU
 | Upload | always you |
 
 ## The look
-Every new video starts with the same look: darker colours, shiny steel, paint and wood, and people with faces who react to what happens. The last picture runs into the first, so the Short repeats without a gap. Small example: `examples/power-cut/`.
+Every new video starts with the same look: darker colours, shiny steel, paint and wood, and people with faces who react to what happens. The last picture runs into the first, so the Short repeats without a gap. The light is set up like in a photo studio and follows the camera, so metal and paint always catch it. Small examples: `examples/power-cut/` (people) and `examples/cable-wheel/` (metal and paint).
 
 ## Good to know
 - A new subject needs new 3D models, which the AI writes as code. The result depends on how good your AI tool is.

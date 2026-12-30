@@ -7,7 +7,7 @@ description: Makes a complete vertical 3D explainer video (YouTube Short, Reel, 
 
 One input: **a topic**. Output: a finished 9:16 video, 60-90 s, in which "you" must solve a real problem step by step inside a realistic 3D world.
 
-**Default look for every new Short:** dark, shiny, sharp, with people who react (`references/look-and-camera.md`, example `examples/power-cut/`). **Default form:** one endless shot that loops.
+**Default look for every new Short:** dark, shiny, sharp, with people who react (`references/look-and-camera.md`, examples `examples/power-cut/` and `examples/cable-wheel/`). **Default form:** one endless shot that loops.
 
 The bar for story and pace is `examples/lift-a-ship/finished-short.mp4`. Its script and scene code are in the same folder. Watch or sample the video, and read `script.json` and `scenes.js`, before making the first one.
 

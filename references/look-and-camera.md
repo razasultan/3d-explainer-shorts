@@ -1,9 +1,11 @@
 # Look and camera
 
 ## Default look: dark, shiny, sharp
-Use this for every new Short unless the user asks for another look. It lives in `engine/shiny.js`; `examples/power-cut/` shows it in one small scene.
+Use this for every new Short unless the user asks for another look. It lives in `engine/shiny.js`; `examples/power-cut/` shows it with people, `examples/cable-wheel/` shows it on metal and paint up close.
 - **Colours:** a bit darker than feels natural. Grey-blue walls, one or two strong colours on the hero (yellow frame, red brake, teal wheel). Take them from `COL`. Pale walls and pale paint look cheap.
-- **Surfaces:** brushed steel, glossy paint, polished wood and concrete. They mirror a dark hall with strips of light, so they shine by day and by night.
+- **Surfaces:** brushed steel, polished steel (`P.chrome`, for shafts and rollers), glossy paint with a clear coat, polished wood and concrete.
+- **Light panels:** shiny parts do not mirror the scene, they mirror five light panels, as in a photo studio: a small warm one above (bright spots), a tall thin one beside the camera (long lines along pipes and edges), a cold one behind the hero (bright edge), a weak one below, a weak one behind the camera. They turn with the camera, so the hero is always lit well.
+- **Warm against cold:** warm main light, cold edge light, dark background. For a close-up of metal or paint raise the shine: `mood(0,1,{shine:2.2})`.
 - **Edges:** every machine part has rounded edges that catch the light (`B.box` does this).
 - **Light:** `mood(day, power)` inside `shot(t)`; `rim(...)` keeps an edge of light on the hero at night. Lamps in the picture are real lamps: when the power fails, they go off.
 - **Detail near the camera:** buttons, handles, bolts, brackets, seams. Nothing big may be one flat colour.

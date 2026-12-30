@@ -22,8 +22,11 @@ import {B,P,COL,CLOTH,glow,lamp,mood,rim,streaks,H} from '/engine/shiny.js';
 const b=new B();b.box(0,1,0, 2,.1,1, COL.yellow,P.paint);b.cyl(0,2,0,.3,.3,.1,COL.steel,P.steel);group.add(b.mesh());
 const e=new B();e.box(0,2.3,0,1.5,.02,1,[9,7.8,6]);const m=glow.clone();group.add(e.mesh(m));   // lamp panel: m.color.setScalar(power)
 ```
-- Units are metres. One `B` for everything that moves together. Kinds `P`: steel, paint, concrete, wood, iron, rubber, glass, plain.
-- In `shot(t)`: `mood(d,power)` first (`d` 1 day, .5 dusk, 0 night), then the scene, then `rim(c.l,c.p,d,power)` with the camera.
+- Units are metres. One `B` for everything that moves together. Kinds `P`: steel, chrome, paint, concrete, wood, iron, rubber, glass, plain.
+- In `shot(t)`: `mood(d,power)` first (`d` 1 day, .5 dusk, 0 night), then the scene, then `rim(c.l,c.p,d,power)` with the camera. Never leave `rim` out, also not by day: it turns the light panels with the camera.
+- `mood(d,power,{shine:2.2})`: how strongly parts mirror the panels. 1 is normal, 2-3 for close-ups of metal and paint. `sun`, `sunc` and `dir` from `look` work here too.
+- Own panels for a scene: `mat.envMap=panels([...PANELS.slice(0,2),{at:[x,y,z],w:1,h:3,c:[8,12,20]}])` (import `mat`, `panels`, `PANELS`). Positions are for a camera at +z. Build it once at load, not in `shot(t)`.
+- Floors and table tops mirror the panels only a little, on purpose, or they turn pale blue.
 - `lamp(pos,colour,strength,reach)`; set `.intensity` in `shot(t)`.
 - `streaks(n).set(i=>[x,y,z,radius,vx,vy,vz])` sparks. Take the speed relative to the thing the camera follows, or they smear sideways.
 - `H(i,k)` is a repeatable random number for particles.

@@ -11,6 +11,7 @@ Before recording, also check:
 - [ ] Nothing passes through walls, floats or pops in
 - [ ] Neighbouring scenes differ in layout and camera
 - [ ] Default look: darker colours, shiny steel and paint, no big flat pale surface
+- [ ] The hero has a bright line along its edges and stands out from the background; no black side, no pale blue floor
 - [ ] People: pupils visible also with wide eyes, no hand or elbow through a wall or a face, clothes closed at the waist, nobody frozen
 - [ ] The model is right: directions of force, order of steps, sizes next to each other
 

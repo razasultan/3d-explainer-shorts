@@ -1,0 +1,11 @@
+{
+ "title": "One Wheel, One Cable",
+ "loop": true,
+ "music": "",
+ "lines": [
+  { "id": "s1",
+    "text": "One small wheel. One steel cable. And everything hangs on it.",
+    "voice": "[matter of fact] One small wheel. One steel cable. [thoughtful] And everything hangs on it.",
+    "chips": [] }
+ ]
+}
