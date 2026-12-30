@@ -6,7 +6,7 @@ Use the current folder as the kit root. Check Node, FFmpeg and the local studio.
 
 - Keep every topic-specific detail inside its project. New tools take a project name. Use segment IDs and timeline frames, never assume eleven lines, a particular runtime, a cover, a voice provider or a train.
 - Save the approved version before edits. Preserve working files and the user's recordings. No publication, external file transfers, credit use or new takes without the corresponding user permission.
-- Recordings come first, see [voice and sound](references/voice-and-sound.md). Use [local sound synthesis](references/procedural-sound.md) for missing effects, choose distinct physical events, use project recipes and preserve supplied recordings. Generated sounds are drafts until the user has approved them by ear.
+- Always prefer suitable, licensed real recordings. For The World Manual, all 29 current [offline presets](references/procedural-sound.md) are approved fallbacks for previews and finals. Do not request approval again for those presets. Preserve supplied recordings and follow [voice and sound](references/voice-and-sound.md).
 - Inspect actual pictures, including transitions, event frames and captions. Fix the source and rerun affected checks. Report anything you could not verify.
 - Before a proposed release run `npm test`, exercise a second topic, review the staged diff and check for personal files, generated audio, credentials and absolute paths.
 

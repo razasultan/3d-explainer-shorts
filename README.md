@@ -2,7 +2,7 @@
 
 [Production commands](references/production-quality.md)  /  [Claude's train walkthrough](examples/runaway-train/CLAUDE.md)  /  [The finished train Short](https://youtube.com/shorts/yqdOMd7awng) (public from 1 January 2027)  /  [Still sheet](examples/runaway-train/sheet.jpg)
 
-**Offline sound effects.** Run `npm run synth -- --demo` to audition the built-in generator. Use any of 29 presets directly in script.json or [write a layered recipe](references/procedural-sound.md). The train example now synthesizes all ten of its effects locally. No samples or service account are required. Generated sounds are drafts: listen, and replace the ones you don't like with recordings.
+**Offline sound effects.** Run `npm run synth -- --demo` to audition the built-in generator. Use any of 29 presets directly in script.json or [write a layered recipe](references/procedural-sound.md). The train example now synthesizes all ten of its effects locally. No samples or service account are required. Always prefer suitable, licensed real recordings. The World Manual has approved all 29 current presets as fallbacks for previews and finals.
 
 V2 adds camera paths, moving-subject tracking, timing maps, headless recording, caption checks and export review. The studio still works in a normal browser. Run npm install again after upgrading. Existing clips without v2 timing signatures need a fresh recording. Keep your previous master and original projects.
 

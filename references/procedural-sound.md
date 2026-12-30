@@ -1,10 +1,12 @@
 # Create sound effects locally
 
-Use this route for original effects when a recording is unavailable or the user wants offline production. The order of choice is in [voice and sound](voice-and-sound.md). Treat the result as a draft until the user has listened to it. The synthesizer computes mono 44.1 kHz PCM in Node. It never requests an API, model, sound library, browser or microphone. The normal studio still uses FFmpeg for the finished mix. This is a set of acoustic models and controls. A text description must first be translated into a recipe by the agent.
+Always prefer a suitable, licensed real recording. When none is available, The World Manual has approved all 29 current presets for preview and final use without another audition. See [the approved list and sound policy](voice-and-sound.md#sound-effects).
+
+The synthesizer computes mono 44.1 kHz PCM in Node. It never requests an API, model, sound library, browser or microphone. The normal studio still uses FFmpeg for the finished mix. This is a set of acoustic models and controls. A text description must first be translated into a recipe by the agent.
 
 ## Choose the physical event
 
-Identify the material, action, mass, distance and timing. Use the existing recorded sound when the user explicitly requests it. For a new effect, choose the closest family below. Run `npm run synth -- --list` for descriptions and default lengths. Run `npm run synth -- --demo` for a 16-sound audition reel, individual WAVs and index.json under build/synth-*. The demo shortens long sounds for comparison.
+Identify the material, action, mass, distance and timing. Check for a suitable real recording before choosing a preset below. Run `npm run synth -- --list` for descriptions and default lengths. Run `npm run synth -- --demo` for a 16-sound audition reel, individual WAVs and index.json under build/synth-*. The demo shortens long sounds for comparison.
 
 | Model | Presets | What to listen for |
 |---|---|---|
@@ -19,7 +21,7 @@ Place a preset directly in a line's sfx array. The kit resolves the time from th
 "sfx": [{"name": "click", "at": "release", "vol": 0.12}]
 ```
 
-For a custom effect, add effects.json beside script.json. Give the recipe a descriptive name. Use that name in the sfx array instead of a preset. The mixer resolves project recordings first, then project recipes, shared recordings and finally implicit presets. That means a matching file in project/sfx wins. To avoid a shared recording, give the effect an explicit recipe. An unknown cue fails with its name so the agent can repair it locally.
+For a custom effect, add effects.json beside script.json. Give the recipe a descriptive name. Use that name in the sfx array instead of a preset. The mixer resolves project recordings first, then project recipes, shared recordings and finally implicit presets. That means a matching file in project/sfx wins. If a recipe would mask a suitable shared recording, select the recording explicitly or place a copy in the project’s sfx folder. An unknown cue fails with its name so the agent can repair it locally.
 
 ## Example recipes
 

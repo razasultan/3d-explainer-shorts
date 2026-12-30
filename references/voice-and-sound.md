@@ -20,9 +20,14 @@ See [continuous ambience](sound-design.md) for the v2 effect workflow. After rep
 - Without that command the tool still runs any track in a circle, with a 2 s blend. That is fine for calm music without drums.
 
 ## Sound effects
-- Order of choice: a real recording that fits (Pixabay and similar, check the licence); a sound made by a service such as ElevenLabs for exact events (a brake on steel, a falling cabin, a gasp), if the user agrees to the cost; the free [offline generator](procedural-sound.md). No cheap synthetic "cinematic" hits.
-- The generator is best for beds and textures (wind, rain, rolling, a motor) and as a draft, so that every preview has sound at the right moments. Screams, gasps and big metal hits need a recording. Say in the preview message which sounds are generated, and replace those that the user doesn't like.
-- One version per sound first, not four. Ask for the price once, then for more only if the user doesn't like it.
+1. Always look for a suitable real recording first. Check supplied files and shared recordings, confirm usage rights and choose the best fit for the action.
+2. If no suitable recording is available, use the [offline generator](procedural-sound.md). The World Manual has listened to and approved all 29 current presets for previews and finals. Do not ask for another audition or per-episode approval for these presets.
+3. For an effect the presets cannot cover, seek a suitable recording. Get explicit cost approval before using any paid service. The preset approval does not cover new presets, paid generation, narration or music.
+
+Approved presets are `click`, `switch`, `latch`, `lock`, `clang`, `impact`, `thud`, `knock`, `glass`, `step`, `whoosh`, `whip`, `hiss`, `hydraulic`, `brake`, `scrape`, `motor`, `turbine`, `engine`, `rail`, `wind`, `underwater`, `surf`, `rumble`, `rain`, `bubbles`, `splash`, `gravel`, `crackle`.
+
+- Identify generated effects in the preview notes. Keep the normal preview and final approval steps. Replace any effect the user rejects.
+- Prepare one version per sound first. Ask before spending credits on another take.
 - Prompt for one sound, not a scene: material, action, room. "Heavy steel brake wedges bite a steel rail, harsh screech to a dead stop, close-mic, concrete shaft".
 - A service often gives one thin voice or a flat middle. Layer it: copies at other pitches make a group; a rising volume makes a fall.
 - Things that move, fail or scare need a sound: the fall, the brake, the light going off, the people.
