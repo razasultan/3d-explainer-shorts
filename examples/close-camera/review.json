@@ -1,0 +1,5 @@
+{
+  "full": ["s1", "s2"],
+  "stills": { "s1": "lever", "s2": "fly" },
+  "events": { "s2": ["pull", "bites", "go"] }
+}

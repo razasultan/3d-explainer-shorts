@@ -10,6 +10,8 @@
 **Downloaded by the setup, with their own licences:**
 - three.js: MIT
 - ffmpeg-static: GPL-3.0-or-later
-- `whoosh.wav` and `whip.wav`: from Remotion's sound collection
+- playwright-core: Apache-2.0
+
+The local effects generator is kit code. Its presets use mathematical models and no bundled recordings. Older installations may still contain Remotion effects. Keep their source terms with those files.
 
 The videos you make are yours. You are responsible for the voice, music and images you add.

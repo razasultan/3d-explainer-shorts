@@ -1,1 +1,1 @@
-Sound effects. "npm run check" downloads whoosh.wav and whip.wav (CC0). Add your own impact.wav, thud.wav and click.wav if you want them; missing sounds are skipped.
+Built-in effects work without recordings. See references/procedural-sound.md. Place any shared, authorized recordings here. Project recordings take priority.

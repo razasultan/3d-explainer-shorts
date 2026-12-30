@@ -1,4 +1,6 @@
+import {recipes,resolveEffect,synthNamed,validateName} from './effects.mjs'
 // Timing, captions, sound mix and video assembly. Needs only Node and ffmpeg.
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';import path from 'node:path';import {spawn,spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 export const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),FPS=30,SR=44100,COVER_FRAMES=10;
 const hasAss=b=>{try{const r=spawnSync(b,['-hide_banner','-filters'],{encoding:'utf8'});return r.status===0&&/\bass\b/.test(r.stdout)&&/loudnorm/.test(r.stdout)}catch{return false}};
@@ -16,27 +18,45 @@ const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const estimate=(text,dur,gaps)=>{const ws=text.split(/\s+/).filter(Boolean),len=w=>w.length+1+(/[.?!…]["')]*$/.test(w)?0:/[,;:]$/.test(w)?2:0);const stops=[];ws.forEach((w,i)=>{if(i<ws.length-1&&/[.?!…]["')]*$/.test(w))stops.push(i)});
  let cut=gaps.slice().sort((a,b)=>(b[1]-b[0])-(a[1]-a[0])).slice(0,stops.length).sort((a,b)=>a[0]-b[0]);if(cut.length<stops.length)cut=[];const parts=[];let i0=0,t0=.03;if(cut.length)stops.forEach((s,k)=>{parts.push([i0,s,t0,cut[k][0]]);i0=s+1;t0=cut[k][1]});parts.push([i0,ws.length-1,t0,dur-.05]);
  const out=[];for(const [a,b,s,e] of parts){const tot=ws.slice(a,b+1).reduce((q,w)=>q+len(w),0);let c=0;for(let i=a;i<=b;i++){const l=len(ws[i]);out.push({w:ws[i],a:s+(e-s)*c/tot,b:s+(e-s)*(c+l*.85)/tot});c+=l}}return out};
-export async function timing(name,log=()=>{}){const D=pdir(name),S=rj(path.join(D,'script.json')),V=path.join(D,'voice'),B=path.join(D,'build');fs.mkdirSync(B,{recursive:true});const tempo=S.tempo||channel().voice?.tempo||1,W=rj(path.join(V,'words.json'),null)||rj(path.join(D,'words.json'),{}),segs=[];let t=S.loop?0:COVER_FRAMES/FPS;const ids=new Set();
- for(const [k,L] of S.lines.entries()){if(!/^[a-z0-9_-]+$/i.test(L.id||'')||ids.has(L.id))throw new Error('Each line needs its own simple id: '+L.id);ids.add(L.id);const f=find(V,L.id);let tag=false;const spoken=(W[L.id]?.words||[]).filter(w=>{if(w.text.startsWith('['))tag=true;const keep=!tag;if(w.text.endsWith(']'))tag=false;return keep});let dur,trim=0,words,voiced=!!f;
+export async function timing(name,log=()=>{}){const D=pdir(name),S=rj(path.join(D,'script.json')),V=path.join(D,'voice'),B=path.join(D,'build');fs.mkdirSync(B,{recursive:true});const demo=rj(path.join(D,'demo.json'),{});const tempo=S.tempo||channel().voice?.tempo||1,W=rj(path.join(V,'words.json'),null)||rj(path.join(D,'words.json'),{}),segs=[];let t=S.loop?0:COVER_FRAMES/FPS;const ids=new Set();
+ for(const [k,L] of S.lines.entries()){if(!/^[a-z0-9_-]+$/i.test(L.id||'')||ids.has(L.id))throw new Error('Each line needs its own simple id: '+L.id);ids.add(L.id);const f=find(V,L.id);let tag=false;const spoken=(f&&W[L.id]?.provisional?[]:W[L.id]?.words||[]).filter(w=>{if(w.text.startsWith('['))tag=true;const keep=!tag;if(w.text.endsWith(']'))tag=false;return keep});let dur,trim=0,words,voiced=!!f;
   if(f){const a=await pcm(f,tempo!==1?`atempo=${tempo}`:null);let i=0,j=a.length-1;const th=.00316;while(i<j&&Math.abs(a[i])<th)i++;while(j>i&&Math.abs(a[j])<th)j--;i=Math.max(0,i-Math.round(.03*SR));j=Math.min(a.length,j+Math.round(.05*SR));const c=a.slice(i,j);trim=i/SR;dur=c.length/SR;fs.writeFileSync(path.join(B,L.id+'.f32'),Buffer.from(c.buffer,c.byteOffset,c.byteLength));
    if(!spoken.length){const h=Math.round(SR*.01),n=Math.floor(c.length/h),r=[];for(let q=0;q<n;q++){let s=0;for(let z=0;z<h;z++)s+=c[q*h+z]**2;r.push(Math.sqrt(s/h))}const t9=[...r].sort((x,y)=>x-y)[Math.floor(n*.9)]*.06,g=[];for(let q=3;q<n-3;q++)if(r[q]<t9){let z=q;while(z<n&&r[z]<t9)z++;if(z-q>=18&&z<n-3)g.push([q*.01,z*.01]);q=z}words=estimate((L.voice||L.text).replace(/\[[^\]]*\]/g,' ').trim(),dur,g)}}
   if(spoken.length){if(!f){trim=Math.max(0,spoken[0].start/tempo-.03);dur=spoken.at(-1).end/tempo-trim+.05}words=spoken.map(w=>({w:w.text,a:Math.max(0,w.start/tempo-trim),b:w.end/tempo-trim}))}
-  if(!words){const x=(L.voice||L.text).replace(/\[[^\]]*\]/g,' ').trim();dur=x.length*.058+.3*(x.match(/[.?!]/g)||[]).length+.2;words=estimate(x,dur,[])}
+  if(!words && !f && L.draftSeconds==null && demo[L.id]){
+   const entry=demo[L.id],tokens=(L.voice||L.text).replace(/\[[^\]]*\]/g,' ').trim().split(/\s+/);
+   if(tokens.length!==entry.words.length)throw Error('Refresh or remove demo.json for '+L.id);
+   dur=entry.dur;words=tokens.map((w,i)=>({w,a:entry.words[i][0],b:entry.words[i][1]}));
+  }
+  if(!words){const x=(L.voice||L.text).replace(/\[[^\]]*\]/g,' ').trim();if(L.draftSeconds!=null&&(!Number.isFinite(L.draftSeconds)||L.draftSeconds<=0))throw Error('Invalid draftSeconds for '+L.id);dur=L.draftSeconds??x.length*.058+.3*(x.match(/[.?!]/g)||[]).length+.2;words=estimate(x,dur,[])}
   // caption word times: match caption words to spoken words, fill the rest in between
   const cw=(L.text||'').split(/\s+/).filter(Boolean),A=cw.map(norm),Bn=words.map(w=>norm(w.w)),n=A.length,m=Bn.length,T=Array.from({length:n+1},()=>new Int16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=A[i]&&A[i]===Bn[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);const ct=Array(n).fill(null);for(let i=0,j=0;i<n&&j<m;)if(A[i]&&A[i]===Bn[j]){ct[i]=words[j].a;i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++;
   if(n&&ct[0]==null)ct[0]=words[0]?.a||.03;for(let i=0;i<n;i++)if(ct[i]==null){let j=i;while(j<n&&ct[j]==null)j++;const a=ct[i-1],b=j<n?ct[j]:Math.max(a+.2,dur-.15);for(let q=i;q<j;q++)ct[q]=a+(b-a)*(q-i+1)/(j-i+1)}
-  const pad=k===S.lines.length-1?(S.endPad??(S.loop?.05:.6)):(S.pad??.12);segs.push({id:L.id,start:t,dur,pad,voiced,exact:spoken.length>0,scene:L.scene||'scenes.js',words,caption:cw.map((w,i)=>({w,a:ct[i]}))});t+=dur+pad;log(`${L.id}: ${dur.toFixed(2)} s${voiced?'':' (no voice yet, estimated)'}`)}
+  const pad=k===S.lines.length-1?(S.endPad??(S.loop?.05:.6)):(S.pad??.12);segs.push({id:L.id,start:t,dur,pad,voiced,exact:!!f&&spoken.length>0,scene:L.scene||'scenes.js',words,caption:cw.map((w,i)=>({w,a:ct[i]}))});t+=dur+pad;log(`${L.id}: ${dur.toFixed(2)} s${voiced?'':' (no voice yet, estimated)'}`)}
  const cues=S.lines.map((L,k)=>{const s=segs[k],when=x=>{if(typeof x==='number')return x;const [,ph,off]=/^(.*?)([+-]\d*\.?\d+)?$/.exec(x);if(ph==='end')return s.dur+(+off||0);const low=L.text.toLowerCase(),i=low.indexOf(ph.toLowerCase());if(i<0)throw new Error(`${L.id}: cue "${ph}" is not in the caption text`);const wi=low.slice(0,i).split(/\s+/).filter(Boolean).length;const at=i>0&&!/\s/.test(low[i-1])?wi-1:wi;return Math.max(0,s.caption[Math.min(at,s.caption.length-1)].a+(+off||0))};const T=o=>({...o,at:when(o.at),until:o.until!=null?when(o.until):s.dur+s.pad});return{counters:(L.counters||[]).map(T),stickers:(L.stickers||[]).map(T),chips:(L.chips||[]).map(T),sfx:(L.sfx||[]).map(o=>({...o,at:when(o.at)}))}});
- segs.forEach((s,k)=>{s.f0=Math.round(s.start*FPS);s.f1=Math.round((s.start+s.dur+s.pad)*FPS);Object.assign(s,cues[k])});const tl={project:name,title:S.title,loop:!!S.loop,total:t,frames:segs.at(-1).f1,segments:segs};fs.writeFileSync(path.join(B,'timeline.json'),JSON.stringify(tl));return tl}
-export const status=name=>{const D=pdir(name),S=rj(path.join(D,'script.json')),tl=rj(path.join(D,'build','timeline.json'),null),info=rj(path.join(D,'clips','clips.json'),{});const B=path.join(D,'build'),newest=k=>(fs.existsSync(B)?fs.readdirSync(B):[]).filter(n=>new RegExp('^'+k+'(-\\d+)?\\.mp4$').test(n)).map(n=>({file:n,at:fs.statSync(path.join(B,n)).mtimeMs})).sort((a,b)=>b.at-a.at)[0]||null;return{name,title:S.title,total:tl?.total,lines:S.lines.map(L=>{const s=tl?.segments.find(x=>x.id===L.id),need=s?Math.round((s.dur+s.pad)*FPS):0,c=info[L.id];return{id:L.id,text:L.text,voice:!!find(path.join(D,'voice'),L.id),dur:s?.dur,clip:c?{kind:c.kind,stale:c.frames<need||c.frames>need+30}:null}}),cover:!!cover(D),preview:newest('preview'),final:newest('final')}};
+ if(!segs.length)throw Error("Add at least one script line");segs.forEach((s,k)=>{s.f0=Math.round(s.start*FPS);s.f1=Math.round((s.start+s.dur+s.pad)*FPS);if(s.f1<=s.f0)throw Error("Scene too short: "+s.id);Object.assign(s,cues[k])});const tl={project:name,title:S.title,loop:!!S.loop,total:t,frames:segs.at(-1).f1,segments:segs};fs.writeFileSync(path.join(B,'timeline.json'),JSON.stringify(tl));return tl}
+// Same-length takes can move a cue. Invalidate the whole path on timing edits.
+export function stamp(D,tl,id){
+ const hash=createHash('sha256').update(JSON.stringify(tl.segments.map(s=>[s.id,s.f0,s.f1,s.words,s.scene])));
+ const scene=tl.segments.find(s=>s.id===id)?.scene;
+ if(scene && path.resolve(D,scene).startsWith(D+path.sep) && fs.existsSync(path.join(D,scene)))
+   hash.update(fs.readFileSync(path.join(D,scene)));
+ return hash.digest('hex')
+}
+export const frameCount=s=>s.f1-s.f0;
+export const status=name=>{const D=pdir(name),S=rj(path.join(D,'script.json')),tl=rj(path.join(D,'build','timeline.json'),null),info=rj(path.join(D,'clips','clips.json'),{});const B=path.join(D,'build'),newest=k=>(fs.existsSync(B)?fs.readdirSync(B):[]).filter(n=>new RegExp('^'+k+'(-\\d+)?\\.mp4$').test(n)).map(n=>({file:n,at:fs.statSync(path.join(B,n)).mtimeMs})).sort((a,b)=>b.at-a.at)[0]||null;return{name,title:S.title,total:tl?.total,lines:S.lines.map(L=>{const s=tl?.segments.find(x=>x.id===L.id),need=s?frameCount(s):0,c=info[L.id];return{id:L.id,text:L.text,voice:!!find(path.join(D,'voice'),L.id),dur:s?.dur,clip:c?{kind:c.kind,stale:!s||!fs.existsSync(path.join(D,"clips",L.id+".mp4"))||c.stamp!==stamp(D,tl,L.id)||c.frames!==need}:null}}),cover:!!cover(D),preview:newest('preview'),final:newest('final')}};
 const cover=D=>['cover.jpg','cover.png','cover.jpeg','cover.webp'].map(f=>path.join(D,f)).find(f=>fs.existsSync(f));
 // ---- clips from the browser
 export async function clip(name,id,kind,part,frames,body){const D=pdir(name);if(!rj(path.join(D,'script.json')).lines.some(l=>l.id===id))throw new Error('Unknown line '+id);const C=path.join(D,'clips'),J=path.join(D,'build','jpg_'+id);fs.mkdirSync(C,{recursive:true});const out=path.join(C,id+'.mp4');
+ if(['h264','end'].includes(part)&&fs.existsSync(out)){
+  const archive=path.join(C,'history');fs.mkdirSync(archive,{recursive:true});
+  fs.copyFileSync(out,path.join(archive,id+'-'+Date.now()+'.mp4'),fs.constants.COPYFILE_EXCL)
+ }
  if(part==='start'){fs.rmSync(J,{recursive:true,force:true});fs.mkdirSync(J,{recursive:true});return{ok:true}}
  if(/^\d+$/.test(part)){fs.writeFileSync(path.join(J,part.padStart(5,'0')+'.jpg'),body);return{ok:true}}
  if(part==='h264'){const h=path.join(C,id+'.h264');fs.writeFileSync(h,body);await run(['-v','error','-y','-r',String(FPS),'-f','h264','-i',h,'-c:v','copy',out]);fs.rmSync(h)}
  else if(part==='end'){await run(['-v','error','-y','-framerate',String(FPS),'-i',path.join(J,'%05d.jpg'),'-c:v','libx264','-crf','12','-preset','veryfast','-pix_fmt','yuv420p',out]);fs.rmSync(J,{recursive:true,force:true})}else throw new Error('bad part');
- const p=path.join(C,'clips.json'),j=rj(p,{});j[id]={kind:kind==='full'?'full':'preview',frames:+frames,at:Date.now()};fs.writeFileSync(p,JSON.stringify(j,null,1));return{ok:true,id}}
+ const p=path.join(C,'clips.json'),j=rj(p,{});j[id]={stamp:stamp(D,rj(path.join(D,'build','timeline.json')),id),kind:kind==='full'?'full':'preview',frames:+frames,at:Date.now()};fs.writeFileSync(p,JSON.stringify(j,null,1));return{ok:true,id}}
 // ---- captions and labels as an ASS subtitle file
 const col=h=>{const x=h.replace('#','');return`&H${x.slice(4,6)}${x.slice(2,4)}${x.slice(0,2)}&`.toUpperCase()},cs=f=>{const c=Math.max(0,Math.floor(f*100/FPS+1e-6));return`${Math.floor(c/360000)}:${String(Math.floor(c/6000)%60).padStart(2,'0')}:${String(Math.floor(c/100)%60).padStart(2,'0')}.${String(c%100).padStart(2,'0')}`},esc=s=>s.replace(/\\/g,'').replace(/[{}]/g,'').replace(/\n/g,' ');
 // libass sizes fonts by line height, so 1.27 gives the same size as CSS pixels
@@ -57,16 +77,43 @@ function circle(a,n){if(Math.abs(a.length-n)<SR*.02){const o=new Float32Array(n)
  const X=Math.min(SR*2,Math.floor(a.length/4)),h=Math.PI/2;let src=a;while(src.length<n+X){const o=new Float32Array(src.length+a.length-X);o.set(src);for(let i=0;i<X;i++){const u=i/X,j=src.length-X+i;o[j]=src[j]*Math.cos(u*h)+a[i]*Math.sin(u*h)}o.set(a.subarray(X),src.length);src=o}const o=src.slice(X,X+n);for(let i=0;i<X;i++){const u=i/X,j=n-X+i;o[j]=o[j]*Math.cos(u*h)+src[i]*Math.sin(u*h)}return o}
 export async function mix(name,log=()=>{}){const D=pdir(name),S=rj(path.join(D,'script.json')),tl=rj(path.join(D,'build','timeline.json')),N=Math.round(tl.frames/FPS*SR),o=new Float32Array(N),talk=new Float32Array(N);let vr=0,vn=0;const add=(a,t,g)=>{const s=Math.round(t*SR);for(let i=0;i<a.length&&s+i<N;i++)if(s+i>=0)o[s+i]+=a[i]*g};
  for(const s of tl.segments){const f=path.join(D,'build',s.id+'.f32');if(s.voiced&&fs.existsSync(f)){const b=fs.readFileSync(f),a=new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));const t=s.f0/FPS;add(a,t,1);vr+=rms(a);vn++}const a=Math.round((s.f0/FPS+.02)*SR),b=Math.min(N,Math.round((s.f0/FPS+s.dur)*SR));talk.fill(1,a,b)}vr=vn?vr/vn:.1;
- const missing=new Set();for(const s of tl.segments)for(const x of s.sfx){const f=find(path.join(D,'sfx'),x.name)||find(path.join(ROOT,'assets/sfx'),x.name);if(!f){missing.add(x.name);continue}const a=await pcm(f);let pk=.001;for(const v of a)pk=Math.max(pk,Math.abs(v));add(a,s.f0/FPS+x.at,(x.vol??.3)*.8/pk)}if(missing.size)log('Sound effects not found, skipped: '+[...missing].join(', '));
+ const book=recipes(D), sounds=new Map()
+ for(const s of tl.segments)for(const x of s.sfx){
+   const id=validateName(x.name)
+   if(!sounds.has(id)){
+     const source=resolveEffect(id,book,find(path.join(D,'sfx'),id),find(path.join(ROOT,'assets/sfx'),id))
+     const data=source.file?await pcm(source.file):synthNamed(id,source.recipe,N/SR)
+     if(!source.file)log('Local synthesis: '+id)
+     let peak=.001
+     for(const v of data)peak=Math.max(peak,Math.abs(v))
+     sounds.set(id,{data,peak})
+   }
+   const {data,peak}=sounds.get(id)
+   add(data,s.f0/FPS+x.at,(x.vol??.3)*.8/peak)
+ }
  const mf=S.music&&[path.join(D,S.music),path.join(ROOT,'assets/music',S.music)].find(f=>fs.existsSync(f));if(mf){const a=tl.loop?circle(await pcm(mf),N):await pcm(mf),r=rms(a)||.1,hi=vr*10**(-10/20)/r,lo=vr*10**(-17/20)/r;let g=hi;const k=1-Math.exp(-1/(SR*.18));for(let i=0;i<N;i++){g+=((talk[i]?lo:hi)-g)*k;const fd=tl.loop?1:Math.min(1,i/(SR*.1),(N-i)/(SR*.35));o[i]+=a[i%a.length]*g*fd}}else log(S.music?'Music file not found: '+S.music:'No music set.');
  const raw=path.join(D,'build','mix.f32'),wav=path.join(D,'build','mix.wav');fs.writeFileSync(raw,Buffer.from(o.buffer));const src=['-f','f32le','-ar',String(SR),'-ac','1','-i',raw];let q=0;for(const v of o)q=Math.max(q,Math.abs(v));if(q<1e-4){await run(['-v','error','-y',...src,'-ac','2',wav]);return}
  const {err}=await run(['-hide_banner','-nostats',...src,'-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-']),m=JSON.parse(err.slice(err.lastIndexOf('{'),err.lastIndexOf('}')+1));await run(['-v','error','-y',...src,'-af',`loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}`,'-ac','2','-ar','48000',wav])}
 // ---- the whole video
-export async function render(name,kind='preview',log=()=>{}){const D=pdir(name),tl=await timing(name),st=status(name),full=kind==='final';if(full){const bad=st.lines.filter(l=>!l.voice||!l.clip||l.clip.kind!=='full'||l.clip.stale);if(bad.length)throw new Error('Not ready for the final video. These lines still need a voice or an up-to-date full-quality clip: '+bad.map(l=>l.id).join(', '))}
+export async function render(name,kind='preview',log=()=>{}){const D=pdir(name),tl=await timing(name),st=status(name),full=kind==='final';if(!full){
+ const missing=st.lines.filter(l=>!l.clip||l.clip.stale);
+ if(missing.length)throw Error('Record preview clips before assembly: '+missing.map(l=>l.id).join(', '))
+ }
+ if(full){const bad=st.lines.filter(l=>!l.voice||!l.clip||l.clip.kind!=='full'||l.clip.stale);if(bad.length)throw new Error('Not ready for the final video. These lines still need a voice or an up-to-date full-quality clip: '+bad.map(l=>l.id).join(', '))}
  log('Captions');captions(name);log('Sound');await mix(name,log);const [w,h]=full?[1080,1920]:[540,960],inp=[],fl=[],cv=cover(D),f0=tl.segments[0].f0;const V=`scale=${w}:${h}:force_original_aspect_ratio=increase:flags=lanczos,crop=${w}:${h},setsar=1,format=yuv420p`;let k=0;
  const first=path.join(D,'clips',tl.segments[0].id+'.mp4');if(cv)inp.push('-loop','1','-framerate',String(FPS),'-t','2','-i',cv);else if(fs.existsSync(first))inp.push('-i',first);else inp.push('-f','lavfi','-i',`color=0x12233A:s=${w}x${h}:r=${FPS}`);if(f0===0){inp.length=0;k=0}else{fl.push(cv||!fs.existsSync(first)?`[0:v]${V},fps=${FPS},trim=end_frame=${f0},setpts=PTS-STARTPTS[v0]`:`[0:v]${V},trim=end_frame=1,tpad=stop_mode=clone:stop=${f0},trim=end_frame=${f0},setpts=PTS-STARTPTS[v0]`);k=1}
- for(const s of tl.segments){const n=s.f1-s.f0,c=path.join(D,'clips',s.id+'.mp4');if(fs.existsSync(c))inp.push('-i',c);else inp.push('-f','lavfi','-t',String(n/FPS+1),'-i',`color=0x12233A:s=${w}x${h}:r=${FPS}`);fl.push(`[${k}:v]${V},tpad=stop_mode=clone:stop=${n},trim=end_frame=${n},setpts=PTS-STARTPTS[v${k}]`);k++}
+ for(const s of tl.segments){const n=frameCount(s),c=path.join(D,'clips',s.id+'.mp4');if(fs.existsSync(c))inp.push('-i',c);else inp.push('-f','lavfi','-t',String(n/FPS+1),'-i',`color=0x12233A:s=${w}x${h}:r=${FPS}`);fl.push(`[${k}:v]${V},tpad=stop_mode=clone:stop=${n},trim=end_frame=${n},setpts=PTS-STARTPTS[v${k}]`);k++}
  const cwd=path.join(D,'build'),fd=path.relative(cwd,path.join(ROOT,'assets/fonts')).replace(/\\/g,'/');fl.push([...Array(k)].map((_,i)=>`[v${i}]`).join('')+`concat=n=${k}:v=1:a=0,ass=labels.ass:fontsdir=${fd}[v]`);const out=full?'final.mp4':'preview.mp4';log(full?'Rendering the final video':'Building the preview');
  await run(['-hide_banner','-y',...inp,'-i','mix.wav','-filter_complex',fl.join(';'),'-map','[v]','-map',`${k}:a`,'-r',String(FPS),'-c:v','libx264','-profile:v','high','-crf',full?'14':'24','-preset',full?'medium':'ultrafast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',String(tl.frames/FPS),'tmp_'+out],{cwd,onLine:s=>{const m=/frame=\s*(\d+)/.exec(s);if(m)log(`Frame ${m[1]} of ${tl.frames}`)}});const done=await replace(cwd,'tmp_'+out,out);log('Done: '+path.relative(ROOT,done));return done}
-// Windows locks a video while a player has it open. Try a few times, then save under a new name; the studio always shows the newest one.
-async function replace(d,from,to){const src=path.join(d,from);for(let i=0;i<6;i++){try{fs.renameSync(src,path.join(d,to));for(const f of fs.readdirSync(d))if(new RegExp('^'+to.replace('.mp4','')+'-\\d+\\.mp4$').test(f))try{fs.unlinkSync(path.join(d,f))}catch{}return path.join(d,to)}catch(e){if(!['EPERM','EBUSY','EACCES'].includes(e.code))throw e;await new Promise(r=>setTimeout(r,300))}}const n=path.join(d,to.replace('.mp4','-'+Date.now()+'.mp4'));fs.renameSync(src,n);return n}
+// Preserve prior versions. A locked player can keep its old file open.
+async function replace(d,from,to){
+ const src=path.join(d,from),dst=path.join(d,to);
+ const version=to.replace('.mp4','-'+Date.now()+'.mp4');
+ if(fs.existsSync(dst)){
+  const archive=path.join(d,'history');fs.mkdirSync(archive,{recursive:true});
+  try{fs.copyFileSync(dst,path.join(archive,version),fs.constants.COPYFILE_EXCL)}
+  catch(e){if(!['EBUSY','EPERM','EACCES'].includes(e.code))throw e;fs.renameSync(src,path.join(d,version));return version}
+ }
+ try{fs.renameSync(src,dst);return to}
+ catch(e){if(!['EBUSY','EPERM','EACCES'].includes(e.code))throw e;fs.renameSync(src,path.join(d,version));return version}
+}

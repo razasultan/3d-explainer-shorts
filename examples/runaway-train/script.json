@@ -1,0 +1,247 @@
+{
+  "title": "How Do You Stop a Runaway Train?",
+  "loop": true,
+  "tempo": 1,
+  "music": "",
+  "lines": [
+    {
+      "id": "s1",
+      "text": "You have to stop a runaway train pulling 47 freight cars. Nobody's in the cab. How do you brake it from behind?",
+      "voice": "You have to stop a runaway train pulling forty-seven freight cars. Nobody's in the cab. [curious] How do you brake it from behind?",
+      "sfx": [
+        {
+          "name": "rt_track",
+          "at": 0,
+          "vol": 0.06
+        },
+        {
+          "name": "rt_air",
+          "at": "behind-0.42",
+          "vol": 0.075
+        }
+      ],
+      "counters": [
+        {
+          "at": "47-0.42",
+          "until": "Nobody",
+          "to": 47,
+          "kicker": "FREIGHT CARS",
+          "len": 0.42
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "text": "Look under the locomotive. Its brakes are already on. But the engine's at full power, grinding the brake shoes away.",
+      "voice": "[matter of fact] Look under the locomotive. Its brakes are already on. But the engine's at full power, grinding the brake shoes away.",
+      "sfx": [
+        {
+          "name": "rt_brake",
+          "at": "already",
+          "vol": 0.085
+        },
+        {
+          "name": "rt_roll",
+          "at": "grinding",
+          "vol": 0.085
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "text": "Why aren't the cars braking? See that loose hose? For this move around the yard, the crew hadn't connected the air line that controls their brakes.",
+      "voice": "[curious] Why aren't the cars braking? [matter of fact] See that loose hose? For this move around the yard, the crew hadn't connected the air line that controls their brakes.",
+      "sfx": [
+        {
+          "name": "rt_click",
+          "at": "hose",
+          "vol": 0.055
+        },
+        {
+          "name": "rt_air",
+          "at": "controls",
+          "vol": 0.11
+        }
+      ],
+      "chips": [
+        {
+          "at": "loose",
+          "until": "For this+0.74",
+          "text": "AIR LINE DISCONNECTED",
+          "size": 48
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "So you bring your own brakes. You uncouple your locomotive on a side track, let the runaway pass, and chase it... backwards.",
+      "voice": "[confident] So you bring your own brakes. You uncouple your locomotive on a side track, let the runaway pass, and chase it... backwards.",
+      "sfx": [
+        {
+          "name": "rt_latch",
+          "at": "uncouple",
+          "vol": 0.155
+        },
+        {
+          "name": "rt_air",
+          "at": "pass",
+          "vol": 0.105
+        },
+        {
+          "name": "rt_motor",
+          "at": "backwards",
+          "vol": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "text": "The long hood blocks your view. So your crewmate guides you with hand signals from the rear platform.",
+      "voice": "[thoughtful] The long hood blocks your view. So your crewmate guides you with hand signals from the rear platform.",
+      "sfx": [
+        {
+          "name": "rt_roll",
+          "at": "hand",
+          "vol": 0.07
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "text": "You're so close that corn from the last car is hitting your locomotive. See that open steel jaw? That's the coupler.",
+      "voice": "[matter of fact] You're so close that corn from the last car is hitting your locomotive. [curious] See that open steel jaw? That's the coupler.",
+      "sfx": [
+        {
+          "name": "rt_roll",
+          "at": "corn",
+          "vol": 0.06
+        },
+        {
+          "name": "rt_click",
+          "at": "coupler",
+          "vol": 0.055
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "text": "You're both doing about 50 miles an hour. But watch the gap. You're just a little faster, so the couplers barely tap. The jaw locks.",
+      "voice": "[confident] You're both doing about fifty miles an hour. But watch the gap. You're just a little faster, so the couplers barely tap. The jaw locks.",
+      "sfx": [
+        {
+          "name": "rt_clang",
+          "at": "tap",
+          "vol": 0.18
+        },
+        {
+          "name": "rt_lock",
+          "at": "locks",
+          "vol": 0.205
+        }
+      ],
+      "counters": [
+        {
+          "at": "50-0.42",
+          "until": "But watch",
+          "to": 50,
+          "prefix": "≈ ",
+          "suffix": " mph",
+          "kicker": "TRACK SPEED",
+          "len": 0.42
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "text": "The front engine's still pulling. Brake too hard and you could pull the train apart. So you ease into dynamic braking.",
+      "voice": "[thoughtful] The front engine's still pulling. Brake too hard and you could pull the train apart. So you ease into dynamic braking.",
+      "sfx": [
+        {
+          "name": "rt_latch",
+          "at": "ease",
+          "vol": 0.135
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "text": "Your wheels drive the electric motors. Now they're generators. Sending the current through resistors makes the generators harder to turn. The resistors heat up. Your wheels slow down.",
+      "voice": "[matter of fact] Your wheels drive the electric motors. Now they're generators. Sending the current through resistors makes the generators harder to turn. [confident] The resistors heat up. Your wheels slow down.",
+      "sfx": [
+        {
+          "name": "rt_motor",
+          "at": "motors",
+          "vol": 0.095
+        },
+        {
+          "name": "rt_switch",
+          "at": "current",
+          "vol": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "text": "You slow the train to about 11 miles an hour. At a crossing, a railway supervisor climbs aboard the front locomotive and closes the throttle. The train stops.",
+      "voice": "[confident] You slow the train to about eleven miles an hour. At a crossing, a railway supervisor climbs aboard the front locomotive and closes the throttle. [warmly] The train stops.",
+      "sfx": [
+        {
+          "name": "rt_air",
+          "at": "slow",
+          "vol": 0.105
+        },
+        {
+          "name": "rt_clang",
+          "at": "aboard",
+          "vol": 0.085
+        },
+        {
+          "name": "rt_latch",
+          "at": "throttle",
+          "vol": 0.155
+        },
+        {
+          "name": "rt_brake",
+          "at": "stops-0.7",
+          "vol": 0.0425
+        }
+      ],
+      "counters": [
+        {
+          "at": "11-0.42",
+          "until": "At a crossing",
+          "to": 11,
+          "from": 50,
+          "prefix": "≈ ",
+          "suffix": " mph",
+          "len": 0.42
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "text": "That was Ohio, 2001. The engineer moved this lever for maximum braking. But brake mode never engaged. He got full power. And now...",
+      "voice": "[thoughtful] That was Ohio, two thousand one. The engineer moved this lever for maximum braking. But brake mode never engaged. [confident] He got full power. [curious] And now...",
+      "sfx": [
+        {
+          "name": "rt_switch",
+          "at": "lever",
+          "vol": 0.105
+        },
+        {
+          "name": "rt_latch",
+          "at": "full power",
+          "vol": 0.12
+        }
+      ],
+      "chips": [
+        {
+          "at": "2001+0.29",
+          "until": "engineer",
+          "text": "OHIO  /  2001",
+          "size": 60
+        }
+      ]
+    }
+  ]
+}

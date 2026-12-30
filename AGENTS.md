@@ -1,6 +1,13 @@
-# Instructions for AI coding agents (Codex, Cursor, Gemini CLI and others)
-This folder is a complete video production tool. Read `SKILL.md` in this folder fully and follow it. Open the files in `references/` when it tells you to.
+# 3D Explainer Shorts v2
 
-The user only has to give you a topic. If they gave none, ask: "What should the video explain?" Then start with the setup and the workflow in `SKILL.md`.
+Read [SKILL.md](SKILL.md) fully before production. It is the shared workflow for Claude Code, Codex and other coding agents. Respect existing approvals and user limits. Ask for the topic only when a new episode lacks one. For kit maintenance, work on the requested tools and run the relevant tests.
 
-You need: a shell with Node 18 or newer, web search for the fact check, and a way to look at images. If you have no browser tool, open the links from `references/tool.md` for the user and ask them to keep the recording tab open.
+Use the current folder as the kit root. Check Node, FFmpeg and the local studio. The browser scripts drive the installed Chrome or Edge with Playwright. Follow [production-quality.md](references/production-quality.md) for commands, evidence and recovery. If automated browser capture is unavailable, the studio links in [tool.md](references/tool.md) remain available.
+
+- Keep every topic-specific detail inside its project. New tools take a project name. Use segment IDs and timeline frames, never assume eleven lines, a particular runtime, a cover, a voice provider or a train.
+- Save the approved version before edits. Preserve working files and the user's recordings. No publication, external file transfers, credit use or new takes without the corresponding user permission.
+- Recordings come first, see [voice and sound](references/voice-and-sound.md). Use [local sound synthesis](references/procedural-sound.md) for missing effects, choose distinct physical events, use project recipes and preserve supplied recordings. Generated sounds are drafts until the user has approved them by ear.
+- Inspect actual pictures, including transitions, event frames and captions. Fix the source and rerun affected checks. Report anything you could not verify.
+- Before a proposed release run `npm test`, exercise a second topic, review the staged diff and check for personal files, generated audio, credentials and absolute paths.
+
+For a concrete production walkthrough read [the Claude train handoff](examples/runaway-train/CLAUDE.md). Its timings and model dimensions belong to that episode.

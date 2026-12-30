@@ -1,5 +1,7 @@
 # Engine
 
+See also [camera choreography](camera-choreography.md), [frame-based retiming](scene-continuity.md) and [character performance](character-animation.md). Use `timeline` from ctx.js, never a project address written into a scene.
+
 A scene file is a normal JavaScript module in the project folder. It exports:
 - `shot(t)`: sets the world for second `t` of this line and returns the camera
 - `cuts`: times of hard cuts inside the line, so motion blur never mixes two shots
@@ -24,6 +26,7 @@ const e=new B();e.box(0,2.3,0,1.5,.02,1,[9,7.8,6]);const m=glow.clone();group.ad
 ```
 - Units are metres. One `B` for everything that moves together. Kinds `P`: steel, chrome, paint, concrete, wood, iron, rubber, glass, plain.
 - In `shot(t)`: `mood(d,power)` first (`d` 1 day, .5 dusk, 0 night), then the scene, then `rim(c.l,c.p,d,power)` with the camera. Never leave `rim` out, also not by day: it turns the light panels with the camera.
+- `mood(d,power,{wear:.3})`: 0 new, .7 normal, 1 old.
 - `mood(d,power,{shine:2.2})`: how strongly parts mirror the panels. 1 is normal, 2-3 for close-ups of metal and paint. `sun`, `sunc` and `dir` from `look` work here too.
 - Own panels for a scene: `mat.envMap=panels([...PANELS.slice(0,2),{at:[x,y,z],w:1,h:3,c:[8,12,20]}])` (import `mat`, `panels`, `PANELS`). Positions are for a camera at +z. Build it once at load, not in `shot(t)`.
 - Floors and table tops mirror the panels only a little, on purpose, or they turn pale blue.
@@ -38,6 +41,35 @@ const a=actor({c:CLOTH[1],i:3});a.g.position.set(0,0,0);group.add(a.g);
 a.set(blend(calm(3,t),scared(3,t,off),ss(t,off+.04,off+.24)));   // in shot(t); off = second of the fright
 ```
 `i` 0-9 gives another skin, hair and way of moving (3 and 8 are bald, 4 and 9 have a beard). Own poses: hands and feet are targets in metres, see the top of the file. An elbow that goes through a wall is fixed with `el` / `er` (direction in which the elbow points).
+
+## Clothes and hands: `engine/clothes.js`
+```js
+const a=dress(actor({c:[.02,.10,.14],i:0}),{vest:true,cap:[.02,.04,.06],gloves:true,radio:true});   // or helmet:[r,g,b]
+const h=hold(a,'l',lever.grip);            // 'l' or 'r'
+a.set({...calm(0,t),hl:h.at(k)});          // k 0 = arm down, 1 = hand closed around the grip. Move the lever first, then set the person
+```
+The hand stays on the grip wherever the lever goes. If the console says that it cannot reach, move the person closer (0.60 m from shoulder to grip is the most).
+
+## Small parts: `engine/detail.js`
+```js
+bolt(b,[x,y,z],.02,'z'); bolts(b,from,to,8,.02,'y'); boltCircle(b,[x,y,z],radius,8); ring(b,[x,y,z],R,w);
+turnedPart(b,[x,y,z],'x',[[r0,r1,height,offset,colour,kind],...]);      // shafts, hubs, fittings
+hose(b,[[..],[..],[..]],.03,{fit:true}); spring(b,from,to); plate(b,[[x,y],...],thickness,colour); arc(b,r,R,angle,halfOpening,z,depth,colour); drops(b,[x,y,z],w,h,240);
+const g=gauge(parent,[x,y,z],.09,{unit:'BAR'}); g.set(.7);  const l=lever(parent,[x,y,z],COL.red); l.rotation.x=.4;  label(parent,[x,y,z],w,h,'BRAKE');  halo(parent,[x,y,z],1.5,[1,.6,.3],.5);
+```
+`b` is a parts builder. Things that turn together go into one builder in one group.
+
+## Camera path: `engine/path.js`
+```js
+const cam=path([
+ {at:0,p:[0,1.4,1.3],l:[-.9,1.1,0]},                      // p camera, l look-at, metres
+ {at:when('s1','lever'),p:[.4,1.4,.9],l:[.7,1.2,.2],fov:46},
+ {at:when('s2','train'),p:[2,1.5,3],l:[0,1,0],on:T=>[0,0,speed*T]},   // measured from a thing that moves
+],{hits:[[when('s2','stops'),.7]]});
+export const cuts=[],fast=t=>cam.fast((T0+t)%END);
+export function shot(t){const T=(T0+t)%END,c=cam(T); ... rim(c.l,c.p,d,power);return c}
+```
+Left out, the lens blur, shadow area and lean follow from the distance. It closes into a loop by itself. `window.PATH` in the browser console shows the number of points, the longest gap and the usual distance.
 
 ## One endless shot over all lines
 `T0`, `END` and `when('s3','motor')` from `/engine/ctx.js` give times in the whole video. Write the state of the machine and the camera as functions of `T=(T0+t)%END`, and build the same world for every line. Each clip then continues the one before it, and the last one runs into the first. Set `"loop": true` in `script.json`.

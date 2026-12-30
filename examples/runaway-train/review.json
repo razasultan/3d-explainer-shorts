@@ -1,0 +1,55 @@
+{
+  "full": [
+    "s5",
+    "s9"
+  ],
+  "stills": {
+    "s1": "Nobody's",
+    "s2": "grinding",
+    "s3": "hose",
+    "s4": 5.76,
+    "s5": "hand",
+    "s6": "jaw",
+    "s7": "locks",
+    "s8": "ease",
+    "s9": "heat",
+    "s10": "throttle",
+    "s11": "power"
+  },
+  "events": {
+    "s2": [
+      "grinding"
+    ],
+    "s3": [
+      "hose"
+    ],
+    "s4": [
+      "uncouple",
+      "pass"
+    ],
+    "s5": [
+      "hand"
+    ],
+    "s6": [
+      "corn"
+    ],
+    "s7": [
+      "tap",
+      "locks"
+    ],
+    "s8": [
+      "ease"
+    ],
+    "s9": [
+      "current",
+      "heat"
+    ],
+    "s10": [
+      "aboard",
+      "closes"
+    ],
+    "s11": [
+      "full"
+    ]
+  }
+}

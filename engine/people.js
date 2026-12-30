@@ -59,7 +59,7 @@ export function actor({c=[.1,.2,.4],tr=[.035,.04,.055],i=0,s=1,skin=i%5,hair=i%5
   const e=p.e||{},O=cl(e.o||0),W=cl(e.w||0),B0=cl(e.b||0),t=cl(e.t||0),bl=e.bl||0,lk=e.lk||[0,0];
   eyes.forEach(E=>{const op=mix(mix(.62,1.12,W),.04,bl);E.up.rotation.x=mix(.25,-.95,cl(op));E.lo.rotation.x=Math.PI+mix(-.10,.75,cl(op));E.ir.rotation.set(-lk[1],lk[0]-E.q*.20,0);E.ir.children.forEach(o=>o.scale.set(mix(1.08,.86,W),mix(1.08,.86,W),1));E.br.position.set(E.q*.0350,.0475+.0185*Math.max(W*.8,B0),.0935-.006*B0);E.br.rotation.set(-.25,E.q*.30,E.q*mix(-.07,-.42,B0))});
   const mw=mix(.0215,.0200,O)+.010*t,mh=mix(.0014,.0300,O)+.0085*t*(1-O);mo.scale.set(mw,mh,.0125);mo.position.set(0,-.012*O,.002);li.scale.set(mw,mh+.0018,.022);li.position.set(0,-.012*O,.0085-.004*O);te.scale.set(mw*.80,Math.max(.0004,mh*(t>.3&&O<.3?.62:.24)),.0118);te.position.set(0,-.012*O+(t>.3&&O<.3?0:mh*.62),.0045);te.visible=O>.15||t>.15};
- A.set();return A}
+ A.parts={chest,torso:chest.children[0],head,skull:head.children[0],hip,hands:arm.map(o=>o.h),arm,leg};A.set();return A}
 // ---- ready poses. i = which person (everybody moves a little differently), t = seconds
 const ZERO={cr:0,hx:0,hz:0,rx:0,rz:0,tw:0,sh:0,dy:0},EL=[-.55,-.35,-.75],ER=[.55,-.35,-.75],imp=u=>u<0?0:(1-Math.exp(-u*24))*Math.exp(-u*3);
 export const jolt=u=>({cr:.34*imp(u),rx:.35*imp(u)});// add to a pose when the floor stops hard: u = seconds since the stop

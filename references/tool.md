@@ -1,5 +1,7 @@
 # Tool
 
+See [v2 production commands](production-quality.md) for recording, contact sheets, timing, verification, backups and recovery.
+
 ## Commands
 | Job | Command |
 |---|---|
@@ -10,6 +12,8 @@
 | Preview video | `npm run preview -- <name>` |
 | Final video | `npm run final -- <name>` |
 | Cut music to an endless loop, on the beat | `npm run loop -- <name> <track>` |
+| List offline effects | `npm run synth -- --list` |
+| Audition a local recipe | `npm run synth -- <name> <effect>` |
 | Make a raw sound ready to use | `npm run sound -- <file> <sound-name>` |
 
 The buttons in the studio do the same. Files: `projects/<name>/build/preview.mp4` and `final.mp4`. If a player has the old file open on Windows, the new one is saved as `preview-<number>.mp4` or `final-<number>.mp4`; use the newest.
@@ -43,6 +47,7 @@ The page records the scenes one after another, and its title becomes "ALL DONE".
  ]
 }
 ```
+A counter runs up from 0. For a speed or a temperature give it a close start (`"from": 45, "to": 50`), or a wrong number flashes for a moment.
 - `text` is what the captions show. `voice` is what is spoken: numbers in words, plus the voice tags.
 - `at` and `until` are words from `text`, with an optional shift in seconds (`"dam+0.3"`). `"end"` also works.
 - Counter options: `from`, `prefix`, `suffix`, `decimals`, `len`. All labels: `y` moves them up or down.

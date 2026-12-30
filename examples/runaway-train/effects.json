@@ -1,0 +1,109 @@
+{
+  "rt_track": {
+    "duration": "timeline",
+    "loop": true,
+    "layers": [
+      {
+        "preset": "rail",
+        "seed": 41,
+        "gain": 1,
+        "keys": [
+          [0, 0.32, 1],
+          [0.067, 0.32, 1],
+          [0.093, 1, 1],
+          [0.55, 0.84, 1],
+          [0.608, 0.91, 1],
+          [0.65, 0.45, 0.95],
+          [0.76, 0.7, 0.52],
+          [0.79, 0.61, 0.27],
+          [0.86, 0.19, 0.22],
+          [0.876, 0, 0.09],
+          [0.977, 0, 0.09],
+          [1, 0.32, 1]
+        ]
+      },
+      {
+        "preset": "engine",
+        "seed": 84,
+        "gain": 0.21,
+        "pitch": 0.86,
+        "keys": [
+          [0, 0.98, 1],
+          [0.18, 0.63, 1],
+          [0.7, 0.64, 0.92],
+          [0.88, 0.34, 0.58],
+          [0.97, 0.34, 0.58],
+          [1, 0.98, 1]
+        ]
+      }
+    ]
+  },
+  "rt_air": {
+    "preset": "hiss",
+    "pitch": 0.8,
+    "duration": 1.26,
+    "seed": 2
+  },
+  "rt_brake": {
+    "preset": "brake",
+    "pitch": 0.77,
+    "brightness": 0.68,
+    "duration": 1.54,
+    "seed": 5
+  },
+  "rt_roll": {
+    "preset": "rail",
+    "duration": 1.08,
+    "rate": 1.3,
+    "seed": 94
+  },
+  "rt_click": "click",
+  "rt_latch": {
+    "preset": "latch",
+    "pitch": 0.77
+  },
+  "rt_motor": {
+    "preset": "motor",
+    "duration": 3.85,
+    "pitch": 0.89,
+    "keys": [
+      [0, 0.2, 0.39],
+      [0.2, 1, 0.8],
+      [0.74, 0.94, 1.3],
+      [1, 0.12, 1.38]
+    ]
+  },
+  "rt_clang": {
+    "duration": 0.95,
+    "layers": [
+      {
+        "preset": "clang",
+        "pitch": 0.54,
+        "gain": 0.79
+      },
+      {
+        "preset": "impact",
+        "pitch": 0.85,
+        "gain": 1,
+        "seed": 47
+      }
+    ]
+  },
+  "rt_lock": {
+    "duration": 0.84,
+    "layers": [
+      {
+        "preset": "lock",
+        "pitch": 0.82
+      },
+      {
+        "preset": "latch",
+        "at": 0.135,
+        "gain": 0.45,
+        "pitch": 0.69,
+        "seed": 11
+      }
+    ]
+  },
+  "rt_switch": "switch"
+}

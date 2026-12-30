@@ -1,4 +1,10 @@
-# 3D Explainer Shorts
+# 3D Explainer Shorts v2
+
+[Production commands](references/production-quality.md)  /  [Claude's train walkthrough](examples/runaway-train/CLAUDE.md)  /  [The finished train Short](https://youtube.com/shorts/yqdOMd7awng) (public from 1 January 2027)  /  [Still sheet](examples/runaway-train/sheet.jpg)
+
+**Offline sound effects.** Run `npm run synth -- --demo` to audition the built-in generator. Use any of 29 presets directly in script.json or [write a layered recipe](references/procedural-sound.md). The train example now synthesizes all ten of its effects locally. No samples or service account are required. Generated sounds are drafts: listen, and replace the ones you don't like with recordings.
+
+V2 adds camera paths, moving-subject tracking, timing maps, headless recording, caption checks and export review. The studio still works in a normal browser. Run npm install again after upgrading. Existing clips without v2 timing signatures need a fresh recording. Keep your previous master and original projects.
 
 Give an AI tool **one topic** and make a finished vertical 3D explainer video with it: script, three.js scenes, captions, sound, final MP4 and upload text. Works with Claude Code, Codex and similar tools that can run commands in a folder.
 
@@ -34,7 +40,10 @@ Full guide with every tool, step by step, and fixes for common problems: **[SETU
 | Upload | always you |
 
 ## The look
-Every new video starts with the same look: darker colours, shiny steel, paint and wood, and people with faces who react to what happens. The last picture runs into the first, so the Short repeats without a gap. The light is set up like in a photo studio and follows the camera, so metal and paint always catch it. Small examples: `examples/power-cut/` (people) and `examples/cable-wheel/` (metal and paint).
+Every new video starts with the same look: darker colours, shiny steel, paint and wood, and people with faces who react to what happens. The last picture runs into the first, so the Short repeats without a gap. The light is set up like in a photo studio and follows the camera, so metal and paint always catch it. The camera is one smooth path that stays close to the parts and never stops. Small examples: `examples/close-camera/` (start here), `examples/power-cut/` (people) and `examples/cable-wheel/` (metal and paint).
+
+## It checks itself
+Before recording, the AI looks at every scene in small steps and corrects what is wrong. After building, `npm run verify` looks for frozen or black pictures, jumps between clips, a visible loop, silence and captions too close to the edge. You get the preview after that.
 
 ## Good to know
 - A new subject needs new 3D models, which the AI writes as code. The result depends on how good your AI tool is.

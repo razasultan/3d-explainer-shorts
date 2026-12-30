@@ -73,4 +73,4 @@ Web search should be on, so it can check facts.
 | The scene stays on "loading" or says 3D graphics are switched off | Type `chrome://restart` in the address bar (`edge://restart` in Edge), or restart the computer |
 | Recording stops | Keep the computer awake and leave the recording tab alone. Don't open a second scene tab |
 | A clip is "too old" | The text or voice changed. Press the record button again; it records only what is needed |
-| No sound effects | Add your own `whoosh.wav`, `impact.wav`, `thud.wav` and `click.wav` to `assets/sfx/` |
+| No sound effects | Run `npm run synth -- --demo`, check the cue names and see [procedural sound](references/procedural-sound.md). |

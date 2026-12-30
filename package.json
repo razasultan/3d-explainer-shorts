@@ -1,6 +1,6 @@
 {
   "name": "3d-explainer-shorts",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Make realistic 3D explainer Shorts with three.js: script, scenes, preview, captions, sound and final MP4.",
@@ -13,12 +13,23 @@
     "preview": "node tool/cli.mjs preview",
     "final": "node tool/cli.mjs final",
     "loop": "node tool/loop.mjs",
-    "sound": "node tool/sound.mjs"
+    "sound": "node tool/sound.mjs",
+    "inspect": "node tool/inspect.mjs",
+    "contact-sheet": "node tool/contact-sheet.mjs",
+    "record": "node tool/record.mjs",
+    "retime": "node tool/retime.mjs",
+    "check-captions": "node tool/check-captions.mjs",
+    "verify": "node tool/verify-video.mjs",
+    "verify-loop": "node tool/verify-loop.mjs",
+    "ambience": "node tool/ambience.mjs",
+    "test": "node --test test/production.test.mjs test/synthesis.test.mjs",
+    "synth": "node tool/synth.mjs"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
+    "playwright-core": "1.56.1",
     "three": "0.169.0"
   },
   "optionalDependencies": {

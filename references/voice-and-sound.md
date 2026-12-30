@@ -1,5 +1,7 @@
 # Voice and sound
 
+See [continuous ambience](sound-design.md) for the v2 effect workflow. After replacing takes, update their matching word times and run retime. A line with draftSeconds in script.json uses that duration in seconds only while no audio or aligned times are available.
+
 ## Voice
 - `channel.json` names the voice. The reference voice is ElevenLabs "Liam - Energetic, Social Media Creator" on eleven_v4, played at 1.12x. The tool does the speed-up (`tempo`) for free, so never pay again just for pace.
 - Use the voice service through the user's own connected account or app. If there is none, give the user the voice text to paste, and tell them the file names: `s1.mp3`, `s2.mp3` and so on.
@@ -18,7 +20,8 @@
 - Without that command the tool still runs any track in a circle, with a 2 s blend. That is fine for calm music without drums.
 
 ## Sound effects
-- Order of choice: a real recording that fits (Pixabay and similar, check the licence); a sound made by a service such as ElevenLabs for exact events (a brake on steel, a falling cabin, a gasp); a neutral whoosh. No cheap synthetic "cinematic" hits.
+- Order of choice: a real recording that fits (Pixabay and similar, check the licence); a sound made by a service such as ElevenLabs for exact events (a brake on steel, a falling cabin, a gasp), if the user agrees to the cost; the free [offline generator](procedural-sound.md). No cheap synthetic "cinematic" hits.
+- The generator is best for beds and textures (wind, rain, rolling, a motor) and as a draft, so that every preview has sound at the right moments. Screams, gasps and big metal hits need a recording. Say in the preview message which sounds are generated, and replace those that the user doesn't like.
 - One version per sound first, not four. Ask for the price once, then for more only if the user doesn't like it.
 - Prompt for one sound, not a scene: material, action, room. "Heavy steel brake wedges bite a steel rail, harsh screech to a dead stop, close-mic, concrete shaft".
 - A service often gives one thin voice or a flat middle. Layer it: copies at other pitches make a group; a rising volume makes a fall.
@@ -30,5 +33,5 @@
 - Move rejected files out of `assets/sfx/` and `assets/music/` into a folder `rejected/`, so nobody picks them again. First check that no other project uses them.
 - Two sounds on one moment: keep one leading, or both turn to mud.
 - Few and quiet: fewer than 8 in 20 s. Whoosh on a cut or a big move, impact when something heavy lands, click for a valve or a number. Never one on every word, no meme sounds.
-- `vol` is about 0.25-0.45.
+- `vol` is about 0.25-0.45 for short recordings. Beds and generated sounds start lower: about 0.06 for a bed, 0.12 for a contact.
 - You can't hear. Say so, and ask the user to check with headphones.

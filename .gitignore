@@ -10,3 +10,10 @@ assets/music/*
 !assets/music/README.txt
 assets/sfx/*
 !assets/sfx/README.txt
+
+# Production projects and locally supplied example assets stay on this machine.
+projects/*/
+examples/*/voice/
+examples/*/sfx/
+examples/*/audio/
+/build/

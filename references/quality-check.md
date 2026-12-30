@@ -1,5 +1,7 @@
 # Quality check
 
+Follow [production commands](production-quality.md) and [visual inspection](visual-inspection.md). Before a recording, review the samples every 0.75 seconds, and all frames around each marked event. Repeat after changing voice files or camera timing. Keep the report and compare the affected frames after repairs.
+
 ## Stills
 - [ ] The user has approved the stills sheet (one picture per scene) before any animation
 

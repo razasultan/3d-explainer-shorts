@@ -1,0 +1,14 @@
+{
+ "title": "The Brake Has to Hold",
+ "loop": true,
+ "music": "",
+ "lines": [
+  { "id": "s1",
+    "text": "One steel wheel. One red lever. And one person who has to stop it.",
+    "voice": "[confident] One steel wheel. One red lever. [thoughtful] And one person who has to stop it." },
+  { "id": "s2",
+    "text": "So you pull, and the brake bites. Sparks fly, and the wheel slows down. Then you let go, and it all starts again.",
+    "voice": "[confident] So you pull, and the brake bites. Sparks fly, and the wheel slows down. [curious] Then you let go, and it all starts again.",
+    "chips": [{ "at": "bites", "until": "slows", "text": "BRAKE ON" }] }
+ ]
+}
